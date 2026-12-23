@@ -1,0 +1,11 @@
+vendor_name = ModelSim
+source_file = 1, C:/Users/Winnu/OneDrive/Documents/COE328 Lab Projects/Lab 1/Lab 1 Part-1/lab1.vwf
+source_file = 1, lab1_vhdl1.vhd
+source_file = 1, C:/Users/Winnu/OneDrive/Documents/COE328 Lab Projects/Lab 1/Lab 1 Part-1/db/example_schematic.cbx.xml
+source_file = 1, C:/Users/Winnu/OneDrive/Documents/COE328 Lab Projects/Lab 1/Lab 1 Part-1/example_schematic.bdf
+design_name = example_schematic
+instance = comp, \x3~I , x3, example_schematic, 1
+instance = comp, \x1~I , x1, example_schematic, 1
+instance = comp, \x2~I , x2, example_schematic, 1
+instance = comp, \inst2~0 , inst2~0, example_schematic, 1
+instance = comp, \f~I , f, example_schematic, 1

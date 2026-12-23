@@ -1,0 +1,81 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\Users\Winnu\OneDrive\Documents\COE328 Lab Projects\Lab 1\simulation\qsim
+vexample_schematic
+Z1 !s100 CGd<6PT?k@ZRFM0___bQi2
+Z2 I0;L@]]DKY]90F92eoSSBi3
+Z3 VmMFe>gQ_OL`omBX?oZ4Y^2
+Z4 dC:\Users\Winnu\OneDrive\Documents\COE328 Lab Projects\Lab 1\simulation\qsim
+Z5 w1726582019
+Z6 8example_schematic.vo
+Z7 Fexample_schematic.vo
+L0 31
+Z8 OV;L;10.1d;51
+r1
+31
+Z9 !s90 -work|work|example_schematic.vo|
+Z10 o-work work -O0
+!i10b 1
+!s85 0
+Z11 !s108 1726582020.740000
+Z12 !s107 example_schematic.vo|
+!s101 -O0
+vexample_schematic_vlg_check_tst
+!i10b 1
+Z13 !s100 Ef@TUIcPzK=:SMnUT0<ek3
+Z14 ImUOH4E5DzUP1mVZPD]Qf42
+Z15 Vji9Z:<Yhl``[KZQfSn`E`2
+R4
+Z16 w1726582018
+Z17 8example_schematic.vt
+Z18 Fexample_schematic.vt
+L0 61
+R8
+r1
+!s85 0
+31
+Z19 !s108 1726582020.911000
+Z20 !s107 example_schematic.vt|
+Z21 !s90 -work|work|example_schematic.vt|
+!s101 -O0
+R10
+vexample_schematic_vlg_sample_tst
+!i10b 1
+Z22 !s100 ?WBa33Zh]akjPQLU;9igG3
+Z23 IPXO[l7PH?:Bc?iKST;Cn73
+Z24 VfWK3?JhO?]>9=R^]feN;c0
+R4
+R16
+R17
+R18
+L0 29
+R8
+r1
+!s85 0
+31
+R19
+R20
+R21
+!s101 -O0
+R10
+vexample_schematic_vlg_vec_tst
+!i10b 1
+Z25 !s100 WVzhzffEh4@SE>f8`VGMz3
+Z26 I]CKBcKPQXi18QO=G?WV_Q2
+Z27 VAj?N?K1oFfgzkBU:Yc8VK2
+R4
+R16
+R17
+R18
+Z28 L0 156
+R8
+r1
+!s85 0
+31
+R19
+R20
+R21
+!s101 -O0
+R10
