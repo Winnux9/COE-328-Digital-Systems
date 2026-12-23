@@ -1,0 +1,29 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow Model Setup 'Cin'
+Slack : -0.690
+TNS   : -1.707
+
+Type  : Slow Model Hold 'Cin'
+Slack : -0.828
+TNS   : -3.517
+
+Type  : Slow Model Minimum Pulse Width 'Cin'
+Slack : -1.222
+TNS   : -1.222
+
+Type  : Fast Model Setup 'Cin'
+Slack : 0.052
+TNS   : 0.000
+
+Type  : Fast Model Hold 'Cin'
+Slack : -0.785
+TNS   : -3.682
+
+Type  : Fast Model Minimum Pulse Width 'Cin'
+Slack : -1.222
+TNS   : -1.222
+
+------------------------------------------------------------

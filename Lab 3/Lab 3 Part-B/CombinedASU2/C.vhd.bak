@@ -1,0 +1,15 @@
+LIBRARY ieee ;
+USE ieee.std_logic_1164.all ;
+USE ieee.std_logic_unsigned.all ; 
+
+ENTITY C IS(
+	S3, S2, S1, S0 : IN STD_LOGIC ;
+	L3, L2, L1, L0 : OUT STD_LOGIC); 
+END C; 
+
+ARCHITECTURE rt1 OF C IS
+BEGIN
+		L2 <= (S2 AND S0) OR (S2 AND S1) OR ((NOT S3) AND (NOT S2) AND (NOT S1) AND (NOT S0));
+		L1 <= S3 OR ((NOT S2) AND S1 AND S0) OR (S2 AND S0);
+		L0 <= ((NOT S2) AND (NOT S1) AND (NOT SO)) OR ((NOT S3) AND (NOT S2) AND (NOT S0)) OR (S2 AND S1);
+END rt1;

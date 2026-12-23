@@ -1,0 +1,824 @@
+TimeQuest Timing Analyzer report for CombinedASU2
+Tue Oct 15 10:51:11 2024
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. Clocks
+  5. Slow Model Fmax Summary
+  6. Slow Model Setup Summary
+  7. Slow Model Hold Summary
+  8. Slow Model Recovery Summary
+  9. Slow Model Removal Summary
+ 10. Slow Model Minimum Pulse Width Summary
+ 11. Slow Model Setup: 'Cin'
+ 12. Slow Model Hold: 'Cin'
+ 13. Slow Model Minimum Pulse Width: 'Cin'
+ 14. Setup Times
+ 15. Hold Times
+ 16. Clock to Output Times
+ 17. Minimum Clock to Output Times
+ 18. Propagation Delay
+ 19. Minimum Propagation Delay
+ 20. Fast Model Setup Summary
+ 21. Fast Model Hold Summary
+ 22. Fast Model Recovery Summary
+ 23. Fast Model Removal Summary
+ 24. Fast Model Minimum Pulse Width Summary
+ 25. Fast Model Setup: 'Cin'
+ 26. Fast Model Hold: 'Cin'
+ 27. Fast Model Minimum Pulse Width: 'Cin'
+ 28. Setup Times
+ 29. Hold Times
+ 30. Clock to Output Times
+ 31. Minimum Clock to Output Times
+ 32. Propagation Delay
+ 33. Minimum Propagation Delay
+ 34. Multicorner Timing Analysis Summary
+ 35. Setup Times
+ 36. Hold Times
+ 37. Clock to Output Times
+ 38. Minimum Clock to Output Times
+ 39. Progagation Delay
+ 40. Minimum Progagation Delay
+ 41. Setup Transfers
+ 42. Hold Transfers
+ 43. Report TCCS
+ 44. Report RSKM
+ 45. Unconstrained Paths
+ 46. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                                      ;
++--------------------+-------------------------------------------------------------------+
+; Quartus II Version ; Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition ;
+; Revision Name      ; CombinedASU2                                                      ;
+; Device Family      ; Cyclone II                                                        ;
+; Device Name        ; EP2C35F672C6                                                      ;
+; Timing Models      ; Final                                                             ;
+; Delay Model        ; Combined                                                          ;
+; Rise/Fall Delays   ; Unavailable                                                       ;
++--------------------+-------------------------------------------------------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 16     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                          ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; Clock Name ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; Cin        ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { Cin } ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+
+
++--------------------------------------------------+
+; Slow Model Fmax Summary                          ;
++------------+-----------------+------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
++------------+-----------------+------------+------+
+; 420.17 MHz ; 420.17 MHz      ; Cin        ;      ;
++------------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++--------------------------------+
+; Slow Model Setup Summary       ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; Cin   ; -0.690 ; -1.707        ;
++-------+--------+---------------+
+
+
++--------------------------------+
+; Slow Model Hold Summary        ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; Cin   ; -0.828 ; -3.517        ;
++-------+--------+---------------+
+
+
+-------------------------------
+; Slow Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Slow Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Slow Model Minimum Pulse Width Summary ;
++-------+--------+-----------------------+
+; Clock ; Slack  ; End Point TNS         ;
++-------+--------+-----------------------+
+; Cin   ; -1.222 ; -1.222                ;
++-------+--------+-----------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Slow Model Setup: 'Cin'                                                                                          ;
++--------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node       ; To Node         ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; -0.690 ; ASU:inst|Sum[4] ; ASU:inst|Cout   ; Cin          ; Cin         ; 0.500        ; 0.148      ; 0.416      ;
+; -0.365 ; ASU:inst|Sum[3] ; ASU:inst|S[3]   ; Cin          ; Cin         ; 1.000        ; -0.005     ; 0.415      ;
+; -0.235 ; ASU:inst|Sum[2] ; ASU:inst|S[2]   ; Cin          ; Cin         ; 1.000        ; 0.136      ; 0.400      ;
+; -0.209 ; ASU:inst|Sum[1] ; ASU:inst|S[1]   ; Cin          ; Cin         ; 1.000        ; 0.156      ; 0.416      ;
+; -0.208 ; ASU:inst|Sum[0] ; ASU:inst|S[0]   ; Cin          ; Cin         ; 1.000        ; 0.134      ; 0.397      ;
+; 0.128  ; Cin             ; ASU:inst|Sum[1] ; Cin          ; Cin         ; 0.500        ; 6.140      ; 5.646      ;
+; 0.137  ; Cin             ; ASU:inst|Sum[4] ; Cin          ; Cin         ; 0.500        ; 6.140      ; 5.665      ;
+; 0.214  ; Cin             ; ASU:inst|Sum[2] ; Cin          ; Cin         ; 0.500        ; 6.129      ; 5.547      ;
+; 0.221  ; Cin             ; ASU:inst|Sum[0] ; Cin          ; Cin         ; 0.500        ; 6.129      ; 5.534      ;
+; 0.481  ; Cin             ; ASU:inst|Sum[3] ; Cin          ; Cin         ; 0.500        ; 6.300      ; 5.631      ;
+; 0.628  ; Cin             ; ASU:inst|Sum[1] ; Cin          ; Cin         ; 1.000        ; 6.140      ; 5.646      ;
+; 0.637  ; Cin             ; ASU:inst|Sum[4] ; Cin          ; Cin         ; 1.000        ; 6.140      ; 5.665      ;
+; 0.714  ; Cin             ; ASU:inst|Sum[2] ; Cin          ; Cin         ; 1.000        ; 6.129      ; 5.547      ;
+; 0.721  ; Cin             ; ASU:inst|Sum[0] ; Cin          ; Cin         ; 1.000        ; 6.129      ; 5.534      ;
+; 0.981  ; Cin             ; ASU:inst|Sum[3] ; Cin          ; Cin         ; 1.000        ; 6.300      ; 5.631      ;
++--------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Slow Model Hold: 'Cin'                                                                                           ;
++--------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node       ; To Node         ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; -0.828 ; Cin             ; ASU:inst|Sum[3] ; Cin          ; Cin         ; 0.000        ; 6.300      ; 5.472      ;
+; -0.709 ; Cin             ; ASU:inst|Sum[0] ; Cin          ; Cin         ; 0.000        ; 6.129      ; 5.420      ;
+; -0.691 ; Cin             ; ASU:inst|Sum[2] ; Cin          ; Cin         ; 0.000        ; 6.129      ; 5.438      ;
+; -0.653 ; Cin             ; ASU:inst|Sum[1] ; Cin          ; Cin         ; 0.000        ; 6.140      ; 5.487      ;
+; -0.636 ; Cin             ; ASU:inst|Sum[4] ; Cin          ; Cin         ; 0.000        ; 6.140      ; 5.504      ;
+; -0.328 ; Cin             ; ASU:inst|Sum[3] ; Cin          ; Cin         ; -0.500       ; 6.300      ; 5.472      ;
+; -0.209 ; Cin             ; ASU:inst|Sum[0] ; Cin          ; Cin         ; -0.500       ; 6.129      ; 5.420      ;
+; -0.191 ; Cin             ; ASU:inst|Sum[2] ; Cin          ; Cin         ; -0.500       ; 6.129      ; 5.438      ;
+; -0.153 ; Cin             ; ASU:inst|Sum[1] ; Cin          ; Cin         ; -0.500       ; 6.140      ; 5.487      ;
+; -0.136 ; Cin             ; ASU:inst|Sum[4] ; Cin          ; Cin         ; -0.500       ; 6.140      ; 5.504      ;
+; 0.260  ; ASU:inst|Sum[1] ; ASU:inst|S[1]   ; Cin          ; Cin         ; 0.000        ; 0.156      ; 0.416      ;
+; 0.263  ; ASU:inst|Sum[0] ; ASU:inst|S[0]   ; Cin          ; Cin         ; 0.000        ; 0.134      ; 0.397      ;
+; 0.264  ; ASU:inst|Sum[2] ; ASU:inst|S[2]   ; Cin          ; Cin         ; 0.000        ; 0.136      ; 0.400      ;
+; 0.420  ; ASU:inst|Sum[3] ; ASU:inst|S[3]   ; Cin          ; Cin         ; 0.000        ; -0.005     ; 0.415      ;
+; 0.768  ; ASU:inst|Sum[4] ; ASU:inst|Cout   ; Cin          ; Cin         ; -0.500       ; 0.148      ; 0.416      ;
++--------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+
+
++--------------------------------------------------------------------------------------------------------------+
+; Slow Model Minimum Pulse Width: 'Cin'                                                                        ;
++--------+--------------+----------------+------------------+-------+------------+-----------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                      ;
++--------+--------------+----------------+------------------+-------+------------+-----------------------------+
+; -1.222 ; 1.000        ; 2.222          ; Port Rate        ; Cin   ; Rise       ; Cin                         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; ASU:inst|Cout               ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; ASU:inst|Cout               ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; ASU:inst|S[0]               ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; ASU:inst|S[0]               ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; ASU:inst|S[1]               ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; ASU:inst|S[1]               ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; ASU:inst|S[2]               ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; ASU:inst|S[2]               ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; ASU:inst|S[3]               ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; ASU:inst|S[3]               ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; ASU:inst|Sum[0]             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; ASU:inst|Sum[0]             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; ASU:inst|Sum[1]             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; ASU:inst|Sum[1]             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; ASU:inst|Sum[2]             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; ASU:inst|Sum[2]             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; ASU:inst|Sum[3]             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; ASU:inst|Sum[3]             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; ASU:inst|Sum[4]             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; ASU:inst|Sum[4]             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; Cin|combout                 ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; Cin|combout                 ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; inst|Add0~0|combout         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; inst|Add0~0|combout         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; inst|Add0~0|datad           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; inst|Add0~0|datad           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; inst|Cout|datab             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; inst|Cout|datab             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; inst|Cout~0|combout         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; inst|Cout~0|combout         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; inst|Cout~0|datac           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; inst|Cout~0|datac           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|S[0]|datac             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|S[0]|datac             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|S[1]|datac             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|S[1]|datac             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|S[2]|datac             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|S[2]|datac             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|S[3]|datac             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|S[3]|datac             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|S[3]~2clkctrl|inclk[0] ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|S[3]~2clkctrl|inclk[0] ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|S[3]~2clkctrl|outclk   ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|S[3]~2clkctrl|outclk   ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|S[3]~2|combout         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|S[3]~2|combout         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; inst|S[3]~2|datac           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; inst|S[3]~2|datac           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|Sum[0]|datad           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|Sum[0]|datad           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|Sum[1]|datad           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|Sum[1]|datad           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|Sum[2]|datad           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|Sum[2]|datad           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|Sum[3]|datac           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|Sum[3]|datac           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|Sum[4]|datad           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|Sum[4]|datad           ;
++--------+--------------+----------------+------------------+-------+------------+-----------------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; Cin       ; Cin        ; 0.372 ; 0.372 ; Rise       ; Cin             ;
+; X[*]      ; Cin        ; 6.086 ; 6.086 ; Rise       ; Cin             ;
+;  X[0]     ; Cin        ; 4.561 ; 4.561 ; Rise       ; Cin             ;
+;  X[1]     ; Cin        ; 4.521 ; 4.521 ; Rise       ; Cin             ;
+;  X[2]     ; Cin        ; 4.647 ; 4.647 ; Rise       ; Cin             ;
+;  X[3]     ; Cin        ; 6.086 ; 6.086 ; Rise       ; Cin             ;
+; Y[*]      ; Cin        ; 5.856 ; 5.856 ; Rise       ; Cin             ;
+;  Y[0]     ; Cin        ; 5.681 ; 5.681 ; Rise       ; Cin             ;
+;  Y[1]     ; Cin        ; 5.539 ; 5.539 ; Rise       ; Cin             ;
+;  Y[2]     ; Cin        ; 5.856 ; 5.856 ; Rise       ; Cin             ;
+;  Y[3]     ; Cin        ; 4.799 ; 4.799 ; Rise       ; Cin             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; Cin       ; Cin        ; 0.828  ; 0.828  ; Rise       ; Cin             ;
+; X[*]      ; Cin        ; -0.440 ; -0.440 ; Rise       ; Cin             ;
+;  X[0]     ; Cin        ; -0.669 ; -0.669 ; Rise       ; Cin             ;
+;  X[1]     ; Cin        ; -0.452 ; -0.452 ; Rise       ; Cin             ;
+;  X[2]     ; Cin        ; -0.440 ; -0.440 ; Rise       ; Cin             ;
+;  X[3]     ; Cin        ; -1.363 ; -1.363 ; Rise       ; Cin             ;
+; Y[*]      ; Cin        ; -0.078 ; -0.078 ; Rise       ; Cin             ;
+;  Y[0]     ; Cin        ; -2.004 ; -2.004 ; Rise       ; Cin             ;
+;  Y[1]     ; Cin        ; -1.772 ; -1.772 ; Rise       ; Cin             ;
+;  Y[2]     ; Cin        ; -1.998 ; -1.998 ; Rise       ; Cin             ;
+;  Y[3]     ; Cin        ; -0.078 ; -0.078 ; Rise       ; Cin             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Clock to Output Times                                                   ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; Overflow  ; Cin        ; 14.831 ; 14.831 ; Rise       ; Cin             ;
+; leds1[*]  ; Cin        ; 13.113 ; 13.113 ; Rise       ; Cin             ;
+;  leds1[1] ; Cin        ; 12.980 ; 12.980 ; Rise       ; Cin             ;
+;  leds1[2] ; Cin        ; 12.924 ; 12.924 ; Rise       ; Cin             ;
+;  leds1[3] ; Cin        ; 12.952 ; 12.952 ; Rise       ; Cin             ;
+;  leds1[4] ; Cin        ; 13.096 ; 13.096 ; Rise       ; Cin             ;
+;  leds1[5] ; Cin        ; 13.102 ; 13.102 ; Rise       ; Cin             ;
+;  leds1[6] ; Cin        ; 13.113 ; 13.113 ; Rise       ; Cin             ;
+;  leds1[7] ; Cin        ; 13.113 ; 13.113 ; Rise       ; Cin             ;
+; Cout      ; Cin        ; 12.517 ; 12.517 ; Fall       ; Cin             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                           ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; Overflow  ; Cin        ; 13.936 ; 13.936 ; Rise       ; Cin             ;
+; leds1[*]  ; Cin        ; 12.602 ; 12.602 ; Rise       ; Cin             ;
+;  leds1[1] ; Cin        ; 12.701 ; 12.701 ; Rise       ; Cin             ;
+;  leds1[2] ; Cin        ; 12.660 ; 12.660 ; Rise       ; Cin             ;
+;  leds1[3] ; Cin        ; 12.676 ; 12.676 ; Rise       ; Cin             ;
+;  leds1[4] ; Cin        ; 12.613 ; 12.613 ; Rise       ; Cin             ;
+;  leds1[5] ; Cin        ; 12.616 ; 12.616 ; Rise       ; Cin             ;
+;  leds1[6] ; Cin        ; 12.602 ; 12.602 ; Rise       ; Cin             ;
+;  leds1[7] ; Cin        ; 12.602 ; 12.602 ; Rise       ; Cin             ;
+; Cout      ; Cin        ; 12.517 ; 12.517 ; Fall       ; Cin             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++----------------------------------------------------------+
+; Propagation Delay                                        ;
++------------+-------------+-------+-------+-------+-------+
+; Input Port ; Output Port ; RR    ; RF    ; FR    ; FF    ;
++------------+-------------+-------+-------+-------+-------+
+; X[3]       ; Overflow    ; 8.335 ; 8.335 ; 8.335 ; 8.335 ;
+; Y[3]       ; Overflow    ; 7.219 ; 7.219 ; 7.219 ; 7.219 ;
++------------+-------------+-------+-------+-------+-------+
+
+
++----------------------------------------------------------+
+; Minimum Propagation Delay                                ;
++------------+-------------+-------+-------+-------+-------+
+; Input Port ; Output Port ; RR    ; RF    ; FR    ; FF    ;
++------------+-------------+-------+-------+-------+-------+
+; X[3]       ; Overflow    ; 8.335 ; 8.335 ; 8.335 ; 8.335 ;
+; Y[3]       ; Overflow    ; 7.219 ; 7.219 ; 7.219 ; 7.219 ;
++------------+-------------+-------+-------+-------+-------+
+
+
++-------------------------------+
+; Fast Model Setup Summary      ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; Cin   ; 0.052 ; 0.000         ;
++-------+-------+---------------+
+
+
++--------------------------------+
+; Fast Model Hold Summary        ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; Cin   ; -0.785 ; -3.682        ;
++-------+--------+---------------+
+
+
+-------------------------------
+; Fast Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Fast Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Fast Model Minimum Pulse Width Summary ;
++-------+--------+-----------------------+
+; Clock ; Slack  ; End Point TNS         ;
++-------+--------+-----------------------+
+; Cin   ; -1.222 ; -1.222                ;
++-------+--------+-----------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Fast Model Setup: 'Cin'                                                                                         ;
++-------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node       ; To Node         ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; 0.052 ; ASU:inst|Sum[4] ; ASU:inst|Cout   ; Cin          ; Cin         ; 0.500        ; 0.117      ; 0.176      ;
+; 0.432 ; Cin             ; ASU:inst|Sum[0] ; Cin          ; Cin         ; 0.500        ; 3.243      ; 2.951      ;
+; 0.435 ; ASU:inst|Sum[3] ; ASU:inst|S[3]   ; Cin          ; Cin         ; 1.000        ; -0.001     ; 0.175      ;
+; 0.436 ; Cin             ; ASU:inst|Sum[4] ; Cin          ; Cin         ; 0.500        ; 3.249      ; 2.961      ;
+; 0.439 ; Cin             ; ASU:inst|Sum[2] ; Cin          ; Cin         ; 0.500        ; 3.243      ; 2.948      ;
+; 0.454 ; Cin             ; ASU:inst|Sum[1] ; Cin          ; Cin         ; 0.500        ; 3.250      ; 2.940      ;
+; 0.492 ; ASU:inst|Sum[2] ; ASU:inst|S[2]   ; Cin          ; Cin         ; 1.000        ; 0.055      ; 0.165      ;
+; 0.499 ; ASU:inst|Sum[1] ; ASU:inst|S[1]   ; Cin          ; Cin         ; 1.000        ; 0.066      ; 0.176      ;
+; 0.501 ; ASU:inst|Sum[0] ; ASU:inst|S[0]   ; Cin          ; Cin         ; 1.000        ; 0.053      ; 0.163      ;
+; 0.592 ; Cin             ; ASU:inst|Sum[3] ; Cin          ; Cin         ; 0.500        ; 3.316      ; 2.945      ;
+; 0.932 ; Cin             ; ASU:inst|Sum[0] ; Cin          ; Cin         ; 1.000        ; 3.243      ; 2.951      ;
+; 0.936 ; Cin             ; ASU:inst|Sum[4] ; Cin          ; Cin         ; 1.000        ; 3.249      ; 2.961      ;
+; 0.939 ; Cin             ; ASU:inst|Sum[2] ; Cin          ; Cin         ; 1.000        ; 3.243      ; 2.948      ;
+; 0.954 ; Cin             ; ASU:inst|Sum[1] ; Cin          ; Cin         ; 1.000        ; 3.250      ; 2.940      ;
+; 1.092 ; Cin             ; ASU:inst|Sum[3] ; Cin          ; Cin         ; 1.000        ; 3.316      ; 2.945      ;
++-------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Fast Model Hold: 'Cin'                                                                                           ;
++--------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node       ; To Node         ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; -0.785 ; Cin             ; ASU:inst|Sum[3] ; Cin          ; Cin         ; 0.000        ; 3.316      ; 2.531      ;
+; -0.747 ; Cin             ; ASU:inst|Sum[0] ; Cin          ; Cin         ; 0.000        ; 3.243      ; 2.496      ;
+; -0.737 ; Cin             ; ASU:inst|Sum[2] ; Cin          ; Cin         ; 0.000        ; 3.243      ; 2.506      ;
+; -0.708 ; Cin             ; ASU:inst|Sum[1] ; Cin          ; Cin         ; 0.000        ; 3.250      ; 2.542      ;
+; -0.705 ; Cin             ; ASU:inst|Sum[4] ; Cin          ; Cin         ; 0.000        ; 3.249      ; 2.544      ;
+; -0.285 ; Cin             ; ASU:inst|Sum[3] ; Cin          ; Cin         ; -0.500       ; 3.316      ; 2.531      ;
+; -0.247 ; Cin             ; ASU:inst|Sum[0] ; Cin          ; Cin         ; -0.500       ; 3.243      ; 2.496      ;
+; -0.237 ; Cin             ; ASU:inst|Sum[2] ; Cin          ; Cin         ; -0.500       ; 3.243      ; 2.506      ;
+; -0.208 ; Cin             ; ASU:inst|Sum[1] ; Cin          ; Cin         ; -0.500       ; 3.250      ; 2.542      ;
+; -0.205 ; Cin             ; ASU:inst|Sum[4] ; Cin          ; Cin         ; -0.500       ; 3.249      ; 2.544      ;
+; 0.110  ; ASU:inst|Sum[0] ; ASU:inst|S[0]   ; Cin          ; Cin         ; 0.000        ; 0.053      ; 0.163      ;
+; 0.110  ; ASU:inst|Sum[2] ; ASU:inst|S[2]   ; Cin          ; Cin         ; 0.000        ; 0.055      ; 0.165      ;
+; 0.110  ; ASU:inst|Sum[1] ; ASU:inst|S[1]   ; Cin          ; Cin         ; 0.000        ; 0.066      ; 0.176      ;
+; 0.176  ; ASU:inst|Sum[3] ; ASU:inst|S[3]   ; Cin          ; Cin         ; 0.000        ; -0.001     ; 0.175      ;
+; 0.559  ; ASU:inst|Sum[4] ; ASU:inst|Cout   ; Cin          ; Cin         ; -0.500       ; 0.117      ; 0.176      ;
++--------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+
+
++--------------------------------------------------------------------------------------------------------------+
+; Fast Model Minimum Pulse Width: 'Cin'                                                                        ;
++--------+--------------+----------------+------------------+-------+------------+-----------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                      ;
++--------+--------------+----------------+------------------+-------+------------+-----------------------------+
+; -1.222 ; 1.000        ; 2.222          ; Port Rate        ; Cin   ; Rise       ; Cin                         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; ASU:inst|Cout               ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; ASU:inst|Cout               ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; ASU:inst|S[0]               ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; ASU:inst|S[0]               ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; ASU:inst|S[1]               ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; ASU:inst|S[1]               ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; ASU:inst|S[2]               ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; ASU:inst|S[2]               ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; ASU:inst|S[3]               ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; ASU:inst|S[3]               ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; ASU:inst|Sum[0]             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; ASU:inst|Sum[0]             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; ASU:inst|Sum[1]             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; ASU:inst|Sum[1]             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; ASU:inst|Sum[2]             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; ASU:inst|Sum[2]             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; ASU:inst|Sum[3]             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; ASU:inst|Sum[3]             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; ASU:inst|Sum[4]             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; ASU:inst|Sum[4]             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; Cin|combout                 ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; Cin|combout                 ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; inst|Add0~0|combout         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; inst|Add0~0|combout         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; inst|Add0~0|datad           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; inst|Add0~0|datad           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; inst|Cout|datab             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; inst|Cout|datab             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; inst|Cout~0|combout         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; inst|Cout~0|combout         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; inst|Cout~0|datac           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; inst|Cout~0|datac           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|S[0]|datac             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|S[0]|datac             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|S[1]|datac             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|S[1]|datac             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|S[2]|datac             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|S[2]|datac             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|S[3]|datac             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|S[3]|datac             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|S[3]~2clkctrl|inclk[0] ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|S[3]~2clkctrl|inclk[0] ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|S[3]~2clkctrl|outclk   ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|S[3]~2clkctrl|outclk   ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|S[3]~2|combout         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|S[3]~2|combout         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Rise       ; inst|S[3]~2|datac           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Rise       ; inst|S[3]~2|datac           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|Sum[0]|datad           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|Sum[0]|datad           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|Sum[1]|datad           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|Sum[1]|datad           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|Sum[2]|datad           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|Sum[2]|datad           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|Sum[3]|datac           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|Sum[3]|datac           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; Cin   ; Fall       ; inst|Sum[4]|datad           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; Cin   ; Fall       ; inst|Sum[4]|datad           ;
++--------+--------------+----------------+------------------+-------+------------+-----------------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; Cin       ; Cin        ; 0.068 ; 0.068 ; Rise       ; Cin             ;
+; X[*]      ; Cin        ; 2.671 ; 2.671 ; Rise       ; Cin             ;
+;  X[0]     ; Cin        ; 1.685 ; 1.685 ; Rise       ; Cin             ;
+;  X[1]     ; Cin        ; 1.665 ; 1.665 ; Rise       ; Cin             ;
+;  X[2]     ; Cin        ; 1.806 ; 1.806 ; Rise       ; Cin             ;
+;  X[3]     ; Cin        ; 2.671 ; 2.671 ; Rise       ; Cin             ;
+; Y[*]      ; Cin        ; 2.478 ; 2.478 ; Rise       ; Cin             ;
+;  Y[0]     ; Cin        ; 2.300 ; 2.300 ; Rise       ; Cin             ;
+;  Y[1]     ; Cin        ; 2.232 ; 2.232 ; Rise       ; Cin             ;
+;  Y[2]     ; Cin        ; 2.478 ; 2.478 ; Rise       ; Cin             ;
+;  Y[3]     ; Cin        ; 1.889 ; 1.889 ; Rise       ; Cin             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; Cin       ; Cin        ; 0.785  ; 0.785  ; Rise       ; Cin             ;
+; X[*]      ; Cin        ; 0.126  ; 0.126  ; Rise       ; Cin             ;
+;  X[0]     ; Cin        ; -0.010 ; -0.010 ; Rise       ; Cin             ;
+;  X[1]     ; Cin        ; 0.126  ; 0.126  ; Rise       ; Cin             ;
+;  X[2]     ; Cin        ; 0.119  ; 0.119  ; Rise       ; Cin             ;
+;  X[3]     ; Cin        ; -0.552 ; -0.552 ; Rise       ; Cin             ;
+; Y[*]      ; Cin        ; 0.219  ; 0.219  ; Rise       ; Cin             ;
+;  Y[0]     ; Cin        ; -0.705 ; -0.705 ; Rise       ; Cin             ;
+;  Y[1]     ; Cin        ; -0.570 ; -0.570 ; Rise       ; Cin             ;
+;  Y[2]     ; Cin        ; -0.708 ; -0.708 ; Rise       ; Cin             ;
+;  Y[3]     ; Cin        ; 0.219  ; 0.219  ; Rise       ; Cin             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Clock to Output Times                                                 ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; Overflow  ; Cin        ; 7.666 ; 7.666 ; Rise       ; Cin             ;
+; leds1[*]  ; Cin        ; 6.696 ; 6.696 ; Rise       ; Cin             ;
+;  leds1[1] ; Cin        ; 6.688 ; 6.688 ; Rise       ; Cin             ;
+;  leds1[2] ; Cin        ; 6.659 ; 6.659 ; Rise       ; Cin             ;
+;  leds1[3] ; Cin        ; 6.666 ; 6.666 ; Rise       ; Cin             ;
+;  leds1[4] ; Cin        ; 6.694 ; 6.694 ; Rise       ; Cin             ;
+;  leds1[5] ; Cin        ; 6.696 ; 6.696 ; Rise       ; Cin             ;
+;  leds1[6] ; Cin        ; 6.684 ; 6.684 ; Rise       ; Cin             ;
+;  leds1[7] ; Cin        ; 6.684 ; 6.684 ; Rise       ; Cin             ;
+; Cout      ; Cin        ; 6.593 ; 6.593 ; Fall       ; Cin             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; Overflow  ; Cin        ; 7.151 ; 7.151 ; Rise       ; Cin             ;
+; leds1[*]  ; Cin        ; 6.490 ; 6.490 ; Rise       ; Cin             ;
+;  leds1[1] ; Cin        ; 6.530 ; 6.530 ; Rise       ; Cin             ;
+;  leds1[2] ; Cin        ; 6.490 ; 6.490 ; Rise       ; Cin             ;
+;  leds1[3] ; Cin        ; 6.505 ; 6.505 ; Rise       ; Cin             ;
+;  leds1[4] ; Cin        ; 6.507 ; 6.507 ; Rise       ; Cin             ;
+;  leds1[5] ; Cin        ; 6.510 ; 6.510 ; Rise       ; Cin             ;
+;  leds1[6] ; Cin        ; 6.498 ; 6.498 ; Rise       ; Cin             ;
+;  leds1[7] ; Cin        ; 6.497 ; 6.497 ; Rise       ; Cin             ;
+; Cout      ; Cin        ; 6.593 ; 6.593 ; Fall       ; Cin             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++----------------------------------------------------------+
+; Propagation Delay                                        ;
++------------+-------------+-------+-------+-------+-------+
+; Input Port ; Output Port ; RR    ; RF    ; FR    ; FF    ;
++------------+-------------+-------+-------+-------+-------+
+; X[3]       ; Overflow    ; 4.424 ; 4.424 ; 4.424 ; 4.424 ;
+; Y[3]       ; Overflow    ; 3.723 ; 3.723 ; 3.723 ; 3.723 ;
++------------+-------------+-------+-------+-------+-------+
+
+
++----------------------------------------------------------+
+; Minimum Propagation Delay                                ;
++------------+-------------+-------+-------+-------+-------+
+; Input Port ; Output Port ; RR    ; RF    ; FR    ; FF    ;
++------------+-------------+-------+-------+-------+-------+
+; X[3]       ; Overflow    ; 4.424 ; 4.424 ; 4.424 ; 4.424 ;
+; Y[3]       ; Overflow    ; 3.723 ; 3.723 ; 3.723 ; 3.723 ;
++------------+-------------+-------+-------+-------+-------+
+
+
++-------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                           ;
++------------------+--------+--------+----------+---------+---------------------+
+; Clock            ; Setup  ; Hold   ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+--------+--------+----------+---------+---------------------+
+; Worst-case Slack ; -0.690 ; -0.828 ; N/A      ; N/A     ; -1.222              ;
+;  Cin             ; -0.690 ; -0.828 ; N/A      ; N/A     ; -1.222              ;
+; Design-wide TNS  ; -1.707 ; -3.682 ; 0.0      ; 0.0     ; -1.222              ;
+;  Cin             ; -1.707 ; -3.682 ; N/A      ; N/A     ; -1.222              ;
++------------------+--------+--------+----------+---------+---------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; Cin       ; Cin        ; 0.372 ; 0.372 ; Rise       ; Cin             ;
+; X[*]      ; Cin        ; 6.086 ; 6.086 ; Rise       ; Cin             ;
+;  X[0]     ; Cin        ; 4.561 ; 4.561 ; Rise       ; Cin             ;
+;  X[1]     ; Cin        ; 4.521 ; 4.521 ; Rise       ; Cin             ;
+;  X[2]     ; Cin        ; 4.647 ; 4.647 ; Rise       ; Cin             ;
+;  X[3]     ; Cin        ; 6.086 ; 6.086 ; Rise       ; Cin             ;
+; Y[*]      ; Cin        ; 5.856 ; 5.856 ; Rise       ; Cin             ;
+;  Y[0]     ; Cin        ; 5.681 ; 5.681 ; Rise       ; Cin             ;
+;  Y[1]     ; Cin        ; 5.539 ; 5.539 ; Rise       ; Cin             ;
+;  Y[2]     ; Cin        ; 5.856 ; 5.856 ; Rise       ; Cin             ;
+;  Y[3]     ; Cin        ; 4.799 ; 4.799 ; Rise       ; Cin             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; Cin       ; Cin        ; 0.828  ; 0.828  ; Rise       ; Cin             ;
+; X[*]      ; Cin        ; 0.126  ; 0.126  ; Rise       ; Cin             ;
+;  X[0]     ; Cin        ; -0.010 ; -0.010 ; Rise       ; Cin             ;
+;  X[1]     ; Cin        ; 0.126  ; 0.126  ; Rise       ; Cin             ;
+;  X[2]     ; Cin        ; 0.119  ; 0.119  ; Rise       ; Cin             ;
+;  X[3]     ; Cin        ; -0.552 ; -0.552 ; Rise       ; Cin             ;
+; Y[*]      ; Cin        ; 0.219  ; 0.219  ; Rise       ; Cin             ;
+;  Y[0]     ; Cin        ; -0.705 ; -0.705 ; Rise       ; Cin             ;
+;  Y[1]     ; Cin        ; -0.570 ; -0.570 ; Rise       ; Cin             ;
+;  Y[2]     ; Cin        ; -0.708 ; -0.708 ; Rise       ; Cin             ;
+;  Y[3]     ; Cin        ; 0.219  ; 0.219  ; Rise       ; Cin             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Clock to Output Times                                                   ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; Overflow  ; Cin        ; 14.831 ; 14.831 ; Rise       ; Cin             ;
+; leds1[*]  ; Cin        ; 13.113 ; 13.113 ; Rise       ; Cin             ;
+;  leds1[1] ; Cin        ; 12.980 ; 12.980 ; Rise       ; Cin             ;
+;  leds1[2] ; Cin        ; 12.924 ; 12.924 ; Rise       ; Cin             ;
+;  leds1[3] ; Cin        ; 12.952 ; 12.952 ; Rise       ; Cin             ;
+;  leds1[4] ; Cin        ; 13.096 ; 13.096 ; Rise       ; Cin             ;
+;  leds1[5] ; Cin        ; 13.102 ; 13.102 ; Rise       ; Cin             ;
+;  leds1[6] ; Cin        ; 13.113 ; 13.113 ; Rise       ; Cin             ;
+;  leds1[7] ; Cin        ; 13.113 ; 13.113 ; Rise       ; Cin             ;
+; Cout      ; Cin        ; 12.517 ; 12.517 ; Fall       ; Cin             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; Overflow  ; Cin        ; 7.151 ; 7.151 ; Rise       ; Cin             ;
+; leds1[*]  ; Cin        ; 6.490 ; 6.490 ; Rise       ; Cin             ;
+;  leds1[1] ; Cin        ; 6.530 ; 6.530 ; Rise       ; Cin             ;
+;  leds1[2] ; Cin        ; 6.490 ; 6.490 ; Rise       ; Cin             ;
+;  leds1[3] ; Cin        ; 6.505 ; 6.505 ; Rise       ; Cin             ;
+;  leds1[4] ; Cin        ; 6.507 ; 6.507 ; Rise       ; Cin             ;
+;  leds1[5] ; Cin        ; 6.510 ; 6.510 ; Rise       ; Cin             ;
+;  leds1[6] ; Cin        ; 6.498 ; 6.498 ; Rise       ; Cin             ;
+;  leds1[7] ; Cin        ; 6.497 ; 6.497 ; Rise       ; Cin             ;
+; Cout      ; Cin        ; 6.593 ; 6.593 ; Fall       ; Cin             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++----------------------------------------------------------+
+; Progagation Delay                                        ;
++------------+-------------+-------+-------+-------+-------+
+; Input Port ; Output Port ; RR    ; RF    ; FR    ; FF    ;
++------------+-------------+-------+-------+-------+-------+
+; X[3]       ; Overflow    ; 8.335 ; 8.335 ; 8.335 ; 8.335 ;
+; Y[3]       ; Overflow    ; 7.219 ; 7.219 ; 7.219 ; 7.219 ;
++------------+-------------+-------+-------+-------+-------+
+
+
++----------------------------------------------------------+
+; Minimum Progagation Delay                                ;
++------------+-------------+-------+-------+-------+-------+
+; Input Port ; Output Port ; RR    ; RF    ; FR    ; FF    ;
++------------+-------------+-------+-------+-------+-------+
+; X[3]       ; Overflow    ; 4.424 ; 4.424 ; 4.424 ; 4.424 ;
+; Y[3]       ; Overflow    ; 3.723 ; 3.723 ; 3.723 ; 3.723 ;
++------------+-------------+-------+-------+-------+-------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; Cin        ; Cin      ; 19       ; 15       ; 1        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; Cin        ; Cin      ; 19       ; 15       ; 1        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 8     ; 8    ;
+; Unconstrained Input Port Paths  ; 50    ; 50   ;
+; Unconstrained Output Ports      ; 10    ; 10   ;
+; Unconstrained Output Port Paths ; 34    ; 34   ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit TimeQuest Timing Analyzer
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Tue Oct 15 10:51:10 2024
+Info: Command: quartus_sta CombinedASU2 -c CombinedASU2
+Info: qsta_default_script.tcl version: #1
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Warning (335093): TimeQuest Timing Analyzer is analyzing 11 combinational loops as latches.
+Critical Warning (332012): Synopsys Design Constraints File file not found: 'CombinedASU2.sdc'. A Synopsys Design Constraints File is required by the TimeQuest Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Info (332142): No user constrained base clocks found in the design. Calling "derive_clocks -period 1.0"
+Info (332105): Deriving Clocks
+    Info (332105): create_clock -period 1.000 -name Cin Cin
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -0.690
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -0.690        -1.707 Cin 
+Info (332146): Worst-case hold slack is -0.828
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -0.828        -3.517 Cin 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -1.222
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.222        -1.222 Cin 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info: Analyzing Fast Model
+Info (332146): Worst-case setup slack is 0.052
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.052         0.000 Cin 
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case hold slack is -0.785
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -0.785        -3.682 Cin 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -1.222
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.222        -1.222 Cin 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus II 64-Bit TimeQuest Timing Analyzer was successful. 0 errors, 5 warnings
+    Info: Peak virtual memory: 4540 megabytes
+    Info: Processing ended: Tue Oct 15 10:51:11 2024
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:01
+
+
