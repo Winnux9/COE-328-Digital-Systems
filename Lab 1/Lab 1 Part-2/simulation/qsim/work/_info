@@ -1,0 +1,157 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\Users\Winnu\OneDrive\Documents\COE328 Lab Projects\Lab 1\Lab 1 Part-2\simulation\qsim
+vlab1_part2
+Z1 !s100 l]XGAimoJQ<i9Rn8N[74;1
+Z2 I;lUUh4;mdMh:f^O8cI8422
+Z3 VHRMMXM]L7I]R??Q5oLCz<3
+Z4 dC:\Users\Winnu\OneDrive\Documents\COE328 Lab Projects\Lab 1\Lab 1 Part-2\simulation\qsim
+Z5 w1727189768
+Z6 8lab1_vhdl1.vo
+Z7 Flab1_vhdl1.vo
+L0 31
+Z8 OV;L;10.1d;51
+r1
+31
+Z9 !s90 -work|work|lab1_vhdl1.vo|
+Z10 o-work work -O0
+!i10b 1
+!s85 0
+Z11 !s108 1727189769.792000
+Z12 !s107 lab1_vhdl1.vo|
+!s101 -O0
+vlab1_part2_vlg_check_tst
+!i10b 1
+Z13 !s100 Dh[fC1KSkX;Pgb4SnTTo13
+Z14 IE8cM4`gPb_LFO;Qla4?Rf2
+Z15 VFLB[>JSACNdnKJEO6oIPb0
+R4
+Z16 w1727189767
+Z17 8lab1_vhdl1.vt
+Z18 Flab1_vhdl1.vt
+L0 65
+R8
+r1
+!s85 0
+31
+Z19 !s108 1727189769.984000
+Z20 !s107 lab1_vhdl1.vt|
+Z21 !s90 -work|work|lab1_vhdl1.vt|
+!s101 -O0
+R10
+vlab1_part2_vlg_sample_tst
+!i10b 1
+Z22 !s100 @]:jE8=RfHKA6KE>lDiHf3
+Z23 I<NYAiG837Pi2;MhQj]7dn0
+Z24 VOob8MPVTV;jMlD3b?46mP1
+R4
+R16
+R17
+R18
+L0 29
+R8
+r1
+!s85 0
+31
+R19
+R20
+R21
+!s101 -O0
+R10
+vlab1_part2_vlg_vec_tst
+!i10b 1
+Z25 !s100 BkAU11@bHQjBNS5fVeRHA0
+Z26 I6M26[5l4O8oPKN8_WRjmg0
+Z27 Vem[F9m][K4iMh9<E:QD6l1
+R4
+R16
+R17
+R18
+Z28 L0 160
+R8
+r1
+!s85 0
+31
+R19
+R20
+R21
+!s101 -O0
+R10
+vlab1_vhdl1
+Z29 Il>1VE0JkK4C<1d>F7`kaT3
+Z30 VjJ0^;fCU]nA1MSN1YAm491
+R4
+Z31 w1726584664
+R6
+R7
+L0 31
+R8
+r1
+31
+R9
+R10
+Z32 !s100 1`7?=[lKW?VjZch0^=Iaj2
+Z33 !s108 1726584666.123000
+R12
+!i10b 1
+!s85 0
+!s101 -O0
+vlab1_vhdl1_vlg_check_tst
+Z34 !s100 Sa7NcT`8jV;Cc:1jlb>541
+Z35 IHk6DS96n?]6QH0gCSm>ZR3
+Z36 VUQ:[cIKlhijU1o;:56ab>3
+R4
+Z37 w1726584663
+R17
+R18
+L0 61
+R8
+r1
+31
+Z38 !s108 1726584666.246000
+Z39 !s107 lab1_vhdl1.vt|
+R21
+R10
+!i10b 1
+!s85 0
+!s101 -O0
+vlab1_vhdl1_vlg_sample_tst
+Z40 !s100 adj08n`W9>@hn1dZaWjNJ0
+Z41 IHOa4Lof=V7XZVJDYRf6Aa2
+Z42 VCTlL6IA@bIR]ChJ82Q:Bg3
+R4
+R37
+R17
+R18
+L0 29
+R8
+r1
+31
+R38
+R39
+R21
+R10
+!i10b 1
+!s85 0
+!s101 -O0
+vlab1_vhdl1_vlg_vec_tst
+Z43 !s100 gDL1C=B;fXifngN7UDl1l1
+Z44 Ih1nZ3Ag<=CTKNhDM9j<P72
+Z45 V?[cSfelAi8fOS4?<ejo5R1
+R4
+R37
+R17
+R18
+Z46 L0 156
+R8
+r1
+31
+R38
+R39
+R21
+R10
+!i10b 1
+!s85 0
+!s101 -O0
