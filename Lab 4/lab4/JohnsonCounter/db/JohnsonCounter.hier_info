@@ -1,0 +1,69 @@
+|JohnsonCounter
+LED[7] <= sseg:inst1.leds1[7]
+LED[6] <= sseg:inst1.leds1[6]
+LED[5] <= sseg:inst1.leds1[5]
+LED[4] <= sseg:inst1.leds1[4]
+LED[3] <= sseg:inst1.leds1[3]
+LED[2] <= sseg:inst1.leds1[2]
+LED[1] <= sseg:inst1.leds1[1]
+resetn => johns:inst.Clrn
+Clk => johns:inst.Clk
+q[2] <= johns:inst.Q[2]
+q[1] <= johns:inst.Q[1]
+q[0] <= johns:inst.Q[0]
+
+
+|JohnsonCounter|sseg:inst1
+bcd[0] => Mux0.IN19
+bcd[0] => Mux1.IN19
+bcd[0] => Mux2.IN19
+bcd[0] => Mux3.IN19
+bcd[0] => Mux4.IN19
+bcd[0] => Mux5.IN19
+bcd[0] => Mux6.IN19
+bcd[1] => Mux0.IN18
+bcd[1] => Mux1.IN18
+bcd[1] => Mux2.IN18
+bcd[1] => Mux3.IN18
+bcd[1] => Mux4.IN18
+bcd[1] => Mux5.IN18
+bcd[1] => Mux6.IN18
+bcd[2] => Mux0.IN17
+bcd[2] => Mux1.IN17
+bcd[2] => Mux2.IN17
+bcd[2] => Mux3.IN17
+bcd[2] => Mux4.IN17
+bcd[2] => Mux5.IN17
+bcd[2] => Mux6.IN17
+bcd[3] => Mux0.IN16
+bcd[3] => Mux1.IN16
+bcd[3] => Mux2.IN16
+bcd[3] => Mux3.IN16
+bcd[3] => Mux4.IN16
+bcd[3] => Mux5.IN16
+bcd[3] => Mux6.IN16
+leds1[7] <= Mux6.DB_MAX_OUTPUT_PORT_TYPE
+leds1[6] <= Mux5.DB_MAX_OUTPUT_PORT_TYPE
+leds1[5] <= Mux4.DB_MAX_OUTPUT_PORT_TYPE
+leds1[4] <= Mux3.DB_MAX_OUTPUT_PORT_TYPE
+leds1[3] <= Mux2.DB_MAX_OUTPUT_PORT_TYPE
+leds1[2] <= Mux1.DB_MAX_OUTPUT_PORT_TYPE
+leds1[1] <= Mux0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|JohnsonCounter|johns:inst
+Clrn => Qreg[2].ACLR
+Clrn => Qreg[1].ACLR
+Clrn => Qreg[0].ACLR
+Clk => Qreg[2].CLK
+Clk => Qreg[1].CLK
+Clk => Qreg[0].CLK
+W[0] <= Qreg[2].DB_MAX_OUTPUT_PORT_TYPE
+W[1] <= Mux0.DB_MAX_OUTPUT_PORT_TYPE
+W[2] <= Qreg[1].DB_MAX_OUTPUT_PORT_TYPE
+W[3] <= <GND>
+Q[2] <= Qreg[2].DB_MAX_OUTPUT_PORT_TYPE
+Q[1] <= Qreg[1].DB_MAX_OUTPUT_PORT_TYPE
+Q[0] <= Qreg[0].DB_MAX_OUTPUT_PORT_TYPE
+
+
