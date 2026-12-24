@@ -1,0 +1,70 @@
+# do CPU.do 
+# ** Warning: (vlib-34) Library already exists at "work".
+# 
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module CPU_Part3
+# 
+# Top level modules:
+# 	CPU_Part3
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module CPU_Part3_vlg_sample_tst
+# -- Compiling module CPU_Part3_vlg_check_tst
+# ** Warning: CPU.vt(210): (vlog-2576) [BSOB] - Bit-select into 'Result_expected_prev' is out of bounds.
+# 
+# ** Warning: CPU.vt(210): (vlog-2576) [BSOB] - Bit-select into 'Result_prev' is out of bounds.
+# 
+# ** Warning: CPU.vt(210): (vlog-2576) [BSOB] - Bit-select into 'Result_expected_prev' is out of bounds.
+# 
+# ** Warning: CPU.vt(211): (vlog-2576) [BSOB] - Bit-select into 'Result_expected_prev' is out of bounds.
+# 
+# ** Warning: CPU.vt(211): (vlog-2576) [BSOB] - Bit-select into 'last_Result_exp' is out of bounds.
+# 
+# ** Warning: CPU.vt(220): (vlog-2576) [BSOB] - Bit-select into 'last_Result_exp' is out of bounds.
+# 
+# ** Warning: CPU.vt(220): (vlog-2576) [BSOB] - Bit-select into 'Result_expected_prev' is out of bounds.
+# 
+# ** Warning: CPU.vt(301): (vlog-2576) [BSOB] - Bit-select into 'student_id_expected_prev' is out of bounds.
+# 
+# ** Warning: CPU.vt(301): (vlog-2576) [BSOB] - Bit-select into 'student_id_prev' is out of bounds.
+# 
+# ** Warning: CPU.vt(301): (vlog-2576) [BSOB] - Bit-select into 'student_id_expected_prev' is out of bounds.
+# 
+# ** Warning: CPU.vt(302): (vlog-2576) [BSOB] - Bit-select into 'student_id_expected_prev' is out of bounds.
+# 
+# ** Warning: CPU.vt(302): (vlog-2576) [BSOB] - Bit-select into 'last_student_id_exp' is out of bounds.
+# 
+# ** Warning: CPU.vt(311): (vlog-2576) [BSOB] - Bit-select into 'last_student_id_exp' is out of bounds.
+# 
+# ** Warning: CPU.vt(311): (vlog-2576) [BSOB] - Bit-select into 'student_id_expected_prev' is out of bounds.
+# 
+# -- Compiling module CPU_Part3_vlg_vec_tst
+# 
+# Top level modules:
+# 	CPU_Part3_vlg_vec_tst
+# vsim -L cycloneii_ver -L altera_ver -L altera_mf_ver -L 220model_ver -L sgate -c -t 1ps -novopt work.CPU_Part3_vlg_vec_tst 
+# Loading work.CPU_Part3_vlg_vec_tst
+# Loading work.CPU_Part3
+# Loading cycloneii_ver.cycloneii_lcell_comb
+# Loading cycloneii_ver.cycloneii_io
+# Loading cycloneii_ver.cycloneii_mux21
+# Loading cycloneii_ver.cycloneii_dffe
+# Loading cycloneii_ver.cycloneii_asynch_io
+# Loading cycloneii_ver.cycloneii_lcell_ff
+# Loading cycloneii_ver.cycloneii_clkctrl
+# Loading cycloneii_ver.cycloneii_mux41
+# Loading cycloneii_ver.cycloneii_ena_reg
+# Loading work.CPU_Part3_vlg_sample_tst
+# Loading work.CPU_Part3_vlg_check_tst
+# Loading cycloneii_ver.CYCLONEII_PRIM_DFFE
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+# 
+#           File in use by: Winnu  Hostname: LAPTOP-SR5B7TK5  ProcessID: 8936
+# 
+#           Attempting to use alternate WLF file "./wlft64vmf5".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+# 
+#           Using alternate file: ./wlft64vmf5
+# 
+# Simulation passed !
+# ** Note: $finish    : CPU.vt(403)
+#    Time: 180 ns  Iteration: 0  Instance: /CPU_Part3_vlg_vec_tst/tb_out
