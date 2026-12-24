@@ -1,0 +1,1166 @@
+TimeQuest Timing Analyzer report for CPU
+Thu Dec 12 22:57:33 2024
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. Clocks
+  5. Slow Model Fmax Summary
+  6. Slow Model Setup Summary
+  7. Slow Model Hold Summary
+  8. Slow Model Recovery Summary
+  9. Slow Model Removal Summary
+ 10. Slow Model Minimum Pulse Width Summary
+ 11. Slow Model Setup: 'clk'
+ 12. Slow Model Hold: 'clk'
+ 13. Slow Model Minimum Pulse Width: 'clk'
+ 14. Setup Times
+ 15. Hold Times
+ 16. Clock to Output Times
+ 17. Minimum Clock to Output Times
+ 18. Fast Model Setup Summary
+ 19. Fast Model Hold Summary
+ 20. Fast Model Recovery Summary
+ 21. Fast Model Removal Summary
+ 22. Fast Model Minimum Pulse Width Summary
+ 23. Fast Model Setup: 'clk'
+ 24. Fast Model Hold: 'clk'
+ 25. Fast Model Minimum Pulse Width: 'clk'
+ 26. Setup Times
+ 27. Hold Times
+ 28. Clock to Output Times
+ 29. Minimum Clock to Output Times
+ 30. Multicorner Timing Analysis Summary
+ 31. Setup Times
+ 32. Hold Times
+ 33. Clock to Output Times
+ 34. Minimum Clock to Output Times
+ 35. Setup Transfers
+ 36. Hold Transfers
+ 37. Report TCCS
+ 38. Report RSKM
+ 39. Unconstrained Paths
+ 40. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                                      ;
++--------------------+-------------------------------------------------------------------+
+; Quartus II Version ; Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition ;
+; Revision Name      ; CPU                                                               ;
+; Device Family      ; Cyclone II                                                        ;
+; Device Name        ; EP2C35F672C6                                                      ;
+; Timing Models      ; Final                                                             ;
+; Delay Model        ; Combined                                                          ;
+; Rise/Fall Delays   ; Unavailable                                                       ;
++--------------------+-------------------------------------------------------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 16     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                          ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; Clock Name ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; clk        ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { clk } ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+
+
++--------------------------------------------------+
+; Slow Model Fmax Summary                          ;
++------------+-----------------+------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
++------------+-----------------+------------+------+
+; 231.54 MHz ; 231.54 MHz      ; clk        ;      ;
++------------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++--------------------------------+
+; Slow Model Setup Summary       ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; clk   ; -3.319 ; -31.465       ;
++-------+--------+---------------+
+
+
++-------------------------------+
+; Slow Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; clk   ; 0.391 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Slow Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Slow Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Slow Model Minimum Pulse Width Summary ;
++-------+--------+-----------------------+
+; Clock ; Slack  ; End Point TNS         ;
++-------+--------+-----------------------+
+; clk   ; -1.222 ; -18.222               ;
++-------+--------+-----------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Setup: 'clk'                                                                                                                  ;
++--------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                   ; To Node                     ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; -3.319 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 1.000        ; 0.198      ; 4.553      ;
+; -3.279 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[5]         ; clk          ; clk         ; 1.000        ; 0.198      ; 4.513      ;
+; -3.191 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 1.000        ; 0.327      ; 4.554      ;
+; -3.187 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 1.000        ; 0.198      ; 4.421      ;
+; -3.151 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 1.000        ; 0.016      ; 4.203      ;
+; -3.134 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 1.000        ; 0.016      ; 4.186      ;
+; -3.127 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 1.000        ; 0.016      ; 4.179      ;
+; -3.124 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 1.000        ; 0.016      ; 4.176      ;
+; -3.107 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 1.000        ; 0.198      ; 4.341      ;
+; -3.087 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[1]         ; clk          ; clk         ; 1.000        ; 0.016      ; 4.139      ;
+; -3.084 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[6]         ; clk          ; clk         ; 1.000        ; 0.016      ; 4.136      ;
+; -3.076 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 1.000        ; 0.016      ; 4.128      ;
+; -3.071 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 1.000        ; 0.198      ; 4.305      ;
+; -3.057 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 1.000        ; 0.320      ; 4.413      ;
+; -3.044 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[4]         ; clk          ; clk         ; 1.000        ; 0.016      ; 4.096      ;
+; -3.018 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 1.000        ; 0.016      ; 4.070      ;
+; -3.017 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[7]         ; clk          ; clk         ; 1.000        ; 0.320      ; 4.373      ;
+; -2.979 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 1.000        ; 0.327      ; 4.342      ;
+; -2.954 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 1.000        ; 0.198      ; 4.188      ;
+; -2.943 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 1.000        ; 0.327      ; 4.306      ;
+; -2.925 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 1.000        ; 0.320      ; 4.281      ;
+; -2.915 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 1.000        ; 0.016      ; 3.967      ;
+; -2.912 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 1.000        ; 0.016      ; 3.964      ;
+; -2.911 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 1.000        ; 0.327      ; 4.274      ;
+; -2.903 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 1.000        ; 0.016      ; 3.955      ;
+; -2.901 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 1.000        ; 0.016      ; 3.953      ;
+; -2.898 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 1.000        ; 0.327      ; 4.261      ;
+; -2.894 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 1.000        ; 0.327      ; 4.257      ;
+; -2.879 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 1.000        ; 0.016      ; 3.931      ;
+; -2.876 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 1.000        ; 0.016      ; 3.928      ;
+; -2.869 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[2]         ; clk          ; clk         ; 1.000        ; 0.327      ; 4.232      ;
+; -2.867 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 1.000        ; 0.016      ; 3.919      ;
+; -2.861 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[3]         ; clk          ; clk         ; 1.000        ; 0.327      ; 4.224      ;
+; -2.858 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 1.000        ; 0.295      ; 4.189      ;
+; -2.845 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 1.000        ; 0.320      ; 4.201      ;
+; -2.843 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 1.000        ; 0.016      ; 3.895      ;
+; -2.841 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 1.000        ; 0.295      ; 4.172      ;
+; -2.809 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 1.000        ; 0.320      ; 4.165      ;
+; -2.785 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 1.000        ; 0.016      ; 3.837      ;
+; -2.697 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 1.000        ; 0.327      ; 4.060      ;
+; -2.692 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 1.000        ; 0.320      ; 4.048      ;
+; -2.680 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 1.000        ; 0.327      ; 4.043      ;
+; -2.661 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 1.000        ; 0.327      ; 4.024      ;
+; -2.661 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 1.000        ; 0.327      ; 4.024      ;
+; -2.614 ; FSM:inst3|yfsm.s4           ; ALU:inst5|neg               ; clk          ; clk         ; 1.000        ; 0.016      ; 3.666      ;
+; -2.608 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 1.000        ; 0.295      ; 3.939      ;
+; -2.584 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 1.000        ; 0.295      ; 3.915      ;
+; -2.457 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 1.000        ; 0.198      ; 3.691      ;
+; -2.432 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 1.000        ; 0.016      ; 3.484      ;
+; -2.402 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 1.000        ; 0.327      ; 3.765      ;
+; -2.402 ; FSM:inst3|yfsm.s2           ; ALU:inst5|neg               ; clk          ; clk         ; 1.000        ; 0.016      ; 3.454      ;
+; -2.374 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 1.000        ; 0.016      ; 3.426      ;
+; -2.366 ; FSM:inst3|yfsm.s0           ; ALU:inst5|neg               ; clk          ; clk         ; 1.000        ; 0.016      ; 3.418      ;
+; -2.316 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 1.000        ; 0.016      ; 3.368      ;
+; -2.195 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 1.000        ; 0.320      ; 3.551      ;
+; -2.192 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 1.000        ; 0.327      ; 3.555      ;
+; -2.167 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[0]         ; clk          ; clk         ; 1.000        ; 0.279      ; 3.482      ;
+; -2.164 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[0]         ; clk          ; clk         ; 1.000        ; 0.295      ; 3.495      ;
+; -2.103 ; FSM:inst3|yfsm.s6           ; ALU:inst5|neg               ; clk          ; clk         ; 1.000        ; 0.016      ; 3.155      ;
+; -2.089 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 1.000        ; 0.295      ; 3.420      ;
+; -2.072 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[2]         ; clk          ; clk         ; 1.000        ; 0.311      ; 3.419      ;
+; -2.072 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[3]         ; clk          ; clk         ; 1.000        ; 0.311      ; 3.419      ;
+; -2.005 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 1.000        ; 0.295      ; 3.336      ;
+; -1.938 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|neg               ; clk          ; clk         ; 1.000        ; 0.016      ; 2.990      ;
+; -1.934 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[5]         ; clk          ; clk         ; 1.000        ; 0.182      ; 3.152      ;
+; -1.839 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[1]         ; clk          ; clk         ; 1.000        ; 0.000      ; 2.875      ;
+; -1.839 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[4]         ; clk          ; clk         ; 1.000        ; 0.000      ; 2.875      ;
+; -1.839 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[6]         ; clk          ; clk         ; 1.000        ; 0.000      ; 2.875      ;
+; -1.825 ; FSM:inst3|yfsm.s3           ; ALU:inst5|neg               ; clk          ; clk         ; 1.000        ; 0.016      ; 2.877      ;
+; -1.824 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|neg               ; clk          ; clk         ; 1.000        ; 0.000      ; 2.860      ;
+; -1.819 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[7]         ; clk          ; clk         ; 1.000        ; 0.304      ; 3.159      ;
+; -1.649 ; FSM:inst3|yfsm.s5           ; ALU:inst5|neg               ; clk          ; clk         ; 1.000        ; 0.016      ; 2.701      ;
+; -1.170 ; FSM:inst3|yfsm.s7~_emulated ; FSM:inst3|yfsm.s0           ; clk          ; clk         ; 1.000        ; 0.000      ; 2.206      ;
+; -0.883 ; FSM:inst3|yfsm.s2           ; FSM:inst3|yfsm.s3           ; clk          ; clk         ; 1.000        ; 0.000      ; 1.919      ;
+; -0.681 ; FSM:inst3|yfsm.s1~_emulated ; FSM:inst3|yfsm.s2           ; clk          ; clk         ; 1.000        ; -0.016     ; 1.701      ;
+; -0.355 ; FSM:inst3|yfsm.s6           ; FSM:inst3|yfsm.s7~_emulated ; clk          ; clk         ; 1.000        ; 0.000      ; 1.391      ;
+; -0.333 ; FSM:inst3|yfsm.s5           ; FSM:inst3|yfsm.s6           ; clk          ; clk         ; 1.000        ; 0.000      ; 1.369      ;
+; -0.329 ; FSM:inst3|yfsm.s4           ; FSM:inst3|yfsm.s5           ; clk          ; clk         ; 1.000        ; 0.000      ; 1.365      ;
+; -0.265 ; FSM:inst3|yfsm.s0           ; FSM:inst3|yfsm.s1~_emulated ; clk          ; clk         ; 1.000        ; 0.016      ; 1.317      ;
+; -0.097 ; FSM:inst3|yfsm.s3           ; FSM:inst3|yfsm.s4           ; clk          ; clk         ; 1.000        ; 0.000      ; 1.133      ;
+; 0.379  ; ALU:inst5|neg               ; ALU:inst5|neg               ; clk          ; clk         ; 1.000        ; 0.000      ; 0.657      ;
++--------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Hold: 'clk'                                                                                                                  ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                   ; To Node                     ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; 0.391 ; ALU:inst5|neg               ; ALU:inst5|neg               ; clk          ; clk         ; 0.000        ; 0.000      ; 0.657      ;
+; 0.867 ; FSM:inst3|yfsm.s3           ; FSM:inst3|yfsm.s4           ; clk          ; clk         ; 0.000        ; 0.000      ; 1.133      ;
+; 1.035 ; FSM:inst3|yfsm.s0           ; FSM:inst3|yfsm.s1~_emulated ; clk          ; clk         ; 0.000        ; 0.016      ; 1.317      ;
+; 1.099 ; FSM:inst3|yfsm.s4           ; FSM:inst3|yfsm.s5           ; clk          ; clk         ; 0.000        ; 0.000      ; 1.365      ;
+; 1.103 ; FSM:inst3|yfsm.s5           ; FSM:inst3|yfsm.s6           ; clk          ; clk         ; 0.000        ; 0.000      ; 1.369      ;
+; 1.125 ; FSM:inst3|yfsm.s6           ; FSM:inst3|yfsm.s7~_emulated ; clk          ; clk         ; 0.000        ; 0.000      ; 1.391      ;
+; 1.451 ; FSM:inst3|yfsm.s1~_emulated ; FSM:inst3|yfsm.s2           ; clk          ; clk         ; 0.000        ; -0.016     ; 1.701      ;
+; 1.653 ; FSM:inst3|yfsm.s2           ; FSM:inst3|yfsm.s3           ; clk          ; clk         ; 0.000        ; 0.000      ; 1.919      ;
+; 1.724 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 0.000        ; 0.295      ; 2.285      ;
+; 1.878 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 0.000        ; 0.320      ; 2.464      ;
+; 1.888 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 0.000        ; 0.295      ; 2.449      ;
+; 1.940 ; FSM:inst3|yfsm.s7~_emulated ; FSM:inst3|yfsm.s0           ; clk          ; clk         ; 0.000        ; 0.000      ; 2.206      ;
+; 1.975 ; FSM:inst3|yfsm.s3           ; ALU:inst5|neg               ; clk          ; clk         ; 0.000        ; 0.016      ; 2.257      ;
+; 1.990 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 0.000        ; 0.016      ; 2.272      ;
+; 1.990 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 0.000        ; 0.016      ; 2.272      ;
+; 1.990 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 0.000        ; 0.016      ; 2.272      ;
+; 2.010 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 0.000        ; 0.327      ; 2.603      ;
+; 2.016 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 0.000        ; 0.327      ; 2.609      ;
+; 2.042 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 0.000        ; 0.327      ; 2.635      ;
+; 2.049 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 0.000        ; 0.320      ; 2.635      ;
+; 2.079 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 0.000        ; 0.327      ; 2.672      ;
+; 2.085 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 0.000        ; 0.198      ; 2.549      ;
+; 2.086 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 0.000        ; 0.320      ; 2.672      ;
+; 2.139 ; FSM:inst3|yfsm.s5           ; ALU:inst5|neg               ; clk          ; clk         ; 0.000        ; 0.016      ; 2.421      ;
+; 2.176 ; FSM:inst3|yfsm.s6           ; ALU:inst5|neg               ; clk          ; clk         ; 0.000        ; 0.016      ; 2.458      ;
+; 2.188 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 0.000        ; 0.295      ; 2.749      ;
+; 2.302 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 0.000        ; 0.016      ; 2.584      ;
+; 2.305 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 0.000        ; 0.198      ; 2.769      ;
+; 2.339 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 0.000        ; 0.016      ; 2.621      ;
+; 2.342 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 0.000        ; 0.198      ; 2.806      ;
+; 2.354 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 0.000        ; 0.327      ; 2.947      ;
+; 2.361 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 0.000        ; 0.320      ; 2.947      ;
+; 2.366 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 0.000        ; 0.016      ; 2.648      ;
+; 2.403 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 0.000        ; 0.016      ; 2.685      ;
+; 2.406 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 0.000        ; 0.016      ; 2.688      ;
+; 2.414 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 0.000        ; 0.295      ; 2.975      ;
+; 2.443 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 0.000        ; 0.016      ; 2.725      ;
+; 2.450 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 0.000        ; 0.295      ; 3.011      ;
+; 2.451 ; FSM:inst3|yfsm.s4           ; ALU:inst5|neg               ; clk          ; clk         ; 0.000        ; 0.016      ; 2.733      ;
+; 2.465 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 0.000        ; 0.327      ; 3.058      ;
+; 2.492 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[0]         ; clk          ; clk         ; 0.000        ; 0.295      ; 3.053      ;
+; 2.511 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 0.000        ; 0.320      ; 3.097      ;
+; 2.516 ; FSM:inst3|yfsm.s2           ; ALU:inst5|neg               ; clk          ; clk         ; 0.000        ; 0.016      ; 2.798      ;
+; 2.518 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[7]         ; clk          ; clk         ; 0.000        ; 0.320      ; 3.104      ;
+; 2.523 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|neg               ; clk          ; clk         ; 0.000        ; 0.016      ; 2.805      ;
+; 2.531 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 0.000        ; 0.016      ; 2.813      ;
+; 2.531 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 0.000        ; 0.016      ; 2.813      ;
+; 2.531 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 0.000        ; 0.016      ; 2.813      ;
+; 2.538 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[1]         ; clk          ; clk         ; 0.000        ; 0.016      ; 2.820      ;
+; 2.538 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[4]         ; clk          ; clk         ; 0.000        ; 0.016      ; 2.820      ;
+; 2.538 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[6]         ; clk          ; clk         ; 0.000        ; 0.016      ; 2.820      ;
+; 2.559 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 0.000        ; 0.295      ; 3.120      ;
+; 2.568 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[3]         ; clk          ; clk         ; 0.000        ; 0.327      ; 3.161      ;
+; 2.589 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[7]         ; clk          ; clk         ; 0.000        ; 0.304      ; 3.159      ;
+; 2.594 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|neg               ; clk          ; clk         ; 0.000        ; 0.000      ; 2.860      ;
+; 2.609 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[1]         ; clk          ; clk         ; 0.000        ; 0.000      ; 2.875      ;
+; 2.609 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[4]         ; clk          ; clk         ; 0.000        ; 0.000      ; 2.875      ;
+; 2.609 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[6]         ; clk          ; clk         ; 0.000        ; 0.000      ; 2.875      ;
+; 2.611 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[2]         ; clk          ; clk         ; 0.000        ; 0.327      ; 3.204      ;
+; 2.614 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 0.000        ; 0.016      ; 2.896      ;
+; 2.617 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 0.000        ; 0.198      ; 3.081      ;
+; 2.626 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 0.000        ; 0.198      ; 3.090      ;
+; 2.633 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[5]         ; clk          ; clk         ; 0.000        ; 0.198      ; 3.097      ;
+; 2.667 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 0.000        ; 0.327      ; 3.260      ;
+; 2.678 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 0.000        ; 0.016      ; 2.960      ;
+; 2.704 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[5]         ; clk          ; clk         ; 0.000        ; 0.182      ; 3.152      ;
+; 2.718 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 0.000        ; 0.016      ; 3.000      ;
+; 2.728 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 0.000        ; 0.327      ; 3.321      ;
+; 2.764 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 0.000        ; 0.327      ; 3.357      ;
+; 2.764 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 0.000        ; 0.327      ; 3.357      ;
+; 2.807 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[0]         ; clk          ; clk         ; 0.000        ; 0.279      ; 3.352      ;
+; 2.824 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 0.000        ; 0.016      ; 3.106      ;
+; 2.824 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 0.000        ; 0.016      ; 3.106      ;
+; 2.828 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 0.000        ; 0.016      ; 3.110      ;
+; 2.835 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 0.000        ; 0.320      ; 3.421      ;
+; 2.842 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[2]         ; clk          ; clk         ; 0.000        ; 0.311      ; 3.419      ;
+; 2.842 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[3]         ; clk          ; clk         ; 0.000        ; 0.311      ; 3.419      ;
+; 2.907 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 0.000        ; 0.198      ; 3.371      ;
+; 2.961 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 0.000        ; 0.327      ; 3.554      ;
+; 3.012 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 0.000        ; 0.327      ; 3.605      ;
+; 3.136 ; FSM:inst3|yfsm.s0           ; ALU:inst5|neg               ; clk          ; clk         ; 0.000        ; 0.016      ; 3.418      ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+
+
++--------------------------------------------------------------------------------------------------------------+
+; Slow Model Minimum Pulse Width: 'clk'                                                                        ;
++--------+--------------+----------------+------------------+-------+------------+-----------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                      ;
++--------+--------------+----------------+------------------+-------+------------+-----------------------------+
+; -1.222 ; 1.000        ; 2.222          ; Port Rate        ; clk   ; Rise       ; clk                         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ALU:inst5|Result[0]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ALU:inst5|Result[0]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ALU:inst5|Result[1]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ALU:inst5|Result[1]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ALU:inst5|Result[2]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ALU:inst5|Result[2]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ALU:inst5|Result[3]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ALU:inst5|Result[3]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ALU:inst5|Result[4]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ALU:inst5|Result[4]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ALU:inst5|Result[5]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ALU:inst5|Result[5]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ALU:inst5|Result[6]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ALU:inst5|Result[6]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ALU:inst5|Result[7]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ALU:inst5|Result[7]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ALU:inst5|neg               ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ALU:inst5|neg               ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; FSM:inst3|yfsm.s0           ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; FSM:inst3|yfsm.s0           ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; FSM:inst3|yfsm.s1~_emulated ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; FSM:inst3|yfsm.s1~_emulated ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; FSM:inst3|yfsm.s2           ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; FSM:inst3|yfsm.s2           ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; FSM:inst3|yfsm.s3           ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; FSM:inst3|yfsm.s3           ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; FSM:inst3|yfsm.s4           ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; FSM:inst3|yfsm.s4           ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; FSM:inst3|yfsm.s5           ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; FSM:inst3|yfsm.s5           ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; FSM:inst3|yfsm.s6           ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; FSM:inst3|yfsm.s6           ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; FSM:inst3|yfsm.s7~_emulated ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; FSM:inst3|yfsm.s7~_emulated ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk|combout                 ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk|combout                 ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst3|yfsm.s0|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst3|yfsm.s0|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst3|yfsm.s1~_emulated|clk ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst3|yfsm.s1~_emulated|clk ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst3|yfsm.s2|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst3|yfsm.s2|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst3|yfsm.s3|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst3|yfsm.s3|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst3|yfsm.s4|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst3|yfsm.s4|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst3|yfsm.s5|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst3|yfsm.s5|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst3|yfsm.s6|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst3|yfsm.s6|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst3|yfsm.s7~_emulated|clk ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst3|yfsm.s7~_emulated|clk ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst5|Result[0]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst5|Result[0]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst5|Result[1]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst5|Result[1]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst5|Result[2]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst5|Result[2]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst5|Result[3]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst5|Result[3]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst5|Result[4]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst5|Result[4]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst5|Result[5]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst5|Result[5]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst5|Result[6]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst5|Result[6]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst5|Result[7]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst5|Result[7]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst5|neg|clk               ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst5|neg|clk               ;
++--------+--------------+----------------+------------------+-------+------------+-----------------------------+
+
+
++------------------------------------------------------------------------------+
+; Setup Times                                                                  ;
++----------------+------------+--------+--------+------------+-----------------+
+; Data Port      ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++----------------+------------+--------+--------+------------+-----------------+
+; A[*]           ; clk        ; 10.869 ; 10.869 ; Rise       ; clk             ;
+;  A[0]          ; clk        ; 7.281  ; 7.281  ; Rise       ; clk             ;
+;  A[1]          ; clk        ; 7.296  ; 7.296  ; Rise       ; clk             ;
+;  A[2]          ; clk        ; 6.333  ; 6.333  ; Rise       ; clk             ;
+;  A[3]          ; clk        ; 10.377 ; 10.377 ; Rise       ; clk             ;
+;  A[4]          ; clk        ; 10.869 ; 10.869 ; Rise       ; clk             ;
+;  A[5]          ; clk        ; 10.654 ; 10.654 ; Rise       ; clk             ;
+;  A[6]          ; clk        ; 10.517 ; 10.517 ; Rise       ; clk             ;
+;  A[7]          ; clk        ; 9.994  ; 9.994  ; Rise       ; clk             ;
+; B[*]           ; clk        ; 6.622  ; 6.622  ; Rise       ; clk             ;
+;  B[0]          ; clk        ; 5.529  ; 5.529  ; Rise       ; clk             ;
+;  B[1]          ; clk        ; 6.622  ; 6.622  ; Rise       ; clk             ;
+;  B[2]          ; clk        ; 6.153  ; 6.153  ; Rise       ; clk             ;
+;  B[3]          ; clk        ; 6.192  ; 6.192  ; Rise       ; clk             ;
+;  B[4]          ; clk        ; 6.318  ; 6.318  ; Rise       ; clk             ;
+;  B[5]          ; clk        ; 5.934  ; 5.934  ; Rise       ; clk             ;
+;  B[6]          ; clk        ; 6.090  ; 6.090  ; Rise       ; clk             ;
+;  B[7]          ; clk        ; 5.151  ; 5.151  ; Rise       ; clk             ;
+; Enable_Decoder ; clk        ; 0.493  ; 0.493  ; Rise       ; clk             ;
+; FSM_reset      ; clk        ; 5.754  ; 5.754  ; Rise       ; clk             ;
+; Reset_A        ; clk        ; 10.510 ; 10.510 ; Rise       ; clk             ;
+; Reset_B        ; clk        ; 10.122 ; 10.122 ; Rise       ; clk             ;
+; data_in        ; clk        ; 10.643 ; 10.643 ; Rise       ; clk             ;
++----------------+------------+--------+--------+------------+-----------------+
+
+
++------------------------------------------------------------------------------+
+; Hold Times                                                                   ;
++----------------+------------+--------+--------+------------+-----------------+
+; Data Port      ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++----------------+------------+--------+--------+------------+-----------------+
+; A[*]           ; clk        ; -1.974 ; -1.974 ; Rise       ; clk             ;
+;  A[0]          ; clk        ; -3.476 ; -3.476 ; Rise       ; clk             ;
+;  A[1]          ; clk        ; -3.213 ; -3.213 ; Rise       ; clk             ;
+;  A[2]          ; clk        ; -1.974 ; -1.974 ; Rise       ; clk             ;
+;  A[3]          ; clk        ; -5.769 ; -5.769 ; Rise       ; clk             ;
+;  A[4]          ; clk        ; -6.556 ; -6.556 ; Rise       ; clk             ;
+;  A[5]          ; clk        ; -6.194 ; -6.194 ; Rise       ; clk             ;
+;  A[6]          ; clk        ; -6.546 ; -6.546 ; Rise       ; clk             ;
+;  A[7]          ; clk        ; -5.509 ; -5.509 ; Rise       ; clk             ;
+; B[*]           ; clk        ; -1.115 ; -1.115 ; Rise       ; clk             ;
+;  B[0]          ; clk        ; -2.076 ; -2.076 ; Rise       ; clk             ;
+;  B[1]          ; clk        ; -2.519 ; -2.519 ; Rise       ; clk             ;
+;  B[2]          ; clk        ; -1.696 ; -1.696 ; Rise       ; clk             ;
+;  B[3]          ; clk        ; -1.138 ; -1.138 ; Rise       ; clk             ;
+;  B[4]          ; clk        ; -2.197 ; -2.197 ; Rise       ; clk             ;
+;  B[5]          ; clk        ; -1.559 ; -1.559 ; Rise       ; clk             ;
+;  B[6]          ; clk        ; -2.146 ; -2.146 ; Rise       ; clk             ;
+;  B[7]          ; clk        ; -1.115 ; -1.115 ; Rise       ; clk             ;
+; Enable_Decoder ; clk        ; 0.169  ; 0.169  ; Rise       ; clk             ;
+; FSM_reset      ; clk        ; -1.237 ; -1.237 ; Rise       ; clk             ;
+; Reset_A        ; clk        ; -4.735 ; -4.735 ; Rise       ; clk             ;
+; Reset_B        ; clk        ; -4.599 ; -4.599 ; Rise       ; clk             ;
+; data_in        ; clk        ; -5.274 ; -5.274 ; Rise       ; clk             ;
++----------------+------------+--------+--------+------------+-----------------+
+
+
++--------------------------------------------------------------------------------+
+; Clock to Output Times                                                          ;
++------------------+------------+--------+--------+------------+-----------------+
+; Data Port        ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++------------------+------------+--------+--------+------------+-----------------+
+; R_first_four[*]  ; clk        ; 11.279 ; 11.279 ; Rise       ; clk             ;
+;  R_first_four[1] ; clk        ; 11.279 ; 11.279 ; Rise       ; clk             ;
+;  R_first_four[2] ; clk        ; 11.238 ; 11.238 ; Rise       ; clk             ;
+;  R_first_four[3] ; clk        ; 11.269 ; 11.269 ; Rise       ; clk             ;
+;  R_first_four[4] ; clk        ; 11.027 ; 11.027 ; Rise       ; clk             ;
+;  R_first_four[5] ; clk        ; 11.048 ; 11.048 ; Rise       ; clk             ;
+;  R_first_four[6] ; clk        ; 11.033 ; 11.033 ; Rise       ; clk             ;
+;  R_first_four[7] ; clk        ; 11.040 ; 11.040 ; Rise       ; clk             ;
+; R_last_four[*]   ; clk        ; 9.155  ; 9.155  ; Rise       ; clk             ;
+;  R_last_four[1]  ; clk        ; 9.155  ; 9.155  ; Rise       ; clk             ;
+;  R_last_four[2]  ; clk        ; 8.290  ; 8.290  ; Rise       ; clk             ;
+;  R_last_four[3]  ; clk        ; 9.044  ; 9.044  ; Rise       ; clk             ;
+;  R_last_four[4]  ; clk        ; 9.012  ; 9.012  ; Rise       ; clk             ;
+;  R_last_four[5]  ; clk        ; 8.656  ; 8.656  ; Rise       ; clk             ;
+;  R_last_four[6]  ; clk        ; 8.750  ; 8.750  ; Rise       ; clk             ;
+;  R_last_four[7]  ; clk        ; 8.697  ; 8.697  ; Rise       ; clk             ;
+; Sign[*]          ; clk        ; 7.280  ; 7.280  ; Rise       ; clk             ;
+;  Sign[7]         ; clk        ; 7.280  ; 7.280  ; Rise       ; clk             ;
++------------------+------------+--------+--------+------------+-----------------+
+
+
++------------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                                ;
++------------------+------------+-------+-------+------------+-----------------+
+; Data Port        ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++------------------+------------+-------+-------+------------+-----------------+
+; R_first_four[*]  ; clk        ; 9.450 ; 9.450 ; Rise       ; clk             ;
+;  R_first_four[1] ; clk        ; 9.722 ; 9.722 ; Rise       ; clk             ;
+;  R_first_four[2] ; clk        ; 9.687 ; 9.687 ; Rise       ; clk             ;
+;  R_first_four[3] ; clk        ; 9.717 ; 9.717 ; Rise       ; clk             ;
+;  R_first_four[4] ; clk        ; 9.470 ; 9.470 ; Rise       ; clk             ;
+;  R_first_four[5] ; clk        ; 9.491 ; 9.491 ; Rise       ; clk             ;
+;  R_first_four[6] ; clk        ; 9.450 ; 9.450 ; Rise       ; clk             ;
+;  R_first_four[7] ; clk        ; 9.490 ; 9.490 ; Rise       ; clk             ;
+; R_last_four[*]   ; clk        ; 7.341 ; 7.341 ; Rise       ; clk             ;
+;  R_last_four[1]  ; clk        ; 8.242 ; 8.242 ; Rise       ; clk             ;
+;  R_last_four[2]  ; clk        ; 7.341 ; 7.341 ; Rise       ; clk             ;
+;  R_last_four[3]  ; clk        ; 8.099 ; 8.099 ; Rise       ; clk             ;
+;  R_last_four[4]  ; clk        ; 8.073 ; 8.073 ; Rise       ; clk             ;
+;  R_last_four[5]  ; clk        ; 7.742 ; 7.742 ; Rise       ; clk             ;
+;  R_last_four[6]  ; clk        ; 7.807 ; 7.807 ; Rise       ; clk             ;
+;  R_last_four[7]  ; clk        ; 7.747 ; 7.747 ; Rise       ; clk             ;
+; Sign[*]          ; clk        ; 7.280 ; 7.280 ; Rise       ; clk             ;
+;  Sign[7]         ; clk        ; 7.280 ; 7.280 ; Rise       ; clk             ;
++------------------+------------+-------+-------+------------+-----------------+
+
+
++--------------------------------+
+; Fast Model Setup Summary       ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; clk   ; -0.975 ; -7.293        ;
++-------+--------+---------------+
+
+
++-------------------------------+
+; Fast Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; clk   ; 0.215 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Fast Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Fast Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Fast Model Minimum Pulse Width Summary ;
++-------+--------+-----------------------+
+; Clock ; Slack  ; End Point TNS         ;
++-------+--------+-----------------------+
+; clk   ; -1.222 ; -18.222               ;
++-------+--------+-----------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Setup: 'clk'                                                                                                                  ;
++--------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                   ; To Node                     ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; -0.975 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 1.000        ; 0.068      ; 2.075      ;
+; -0.923 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 1.000        ; 0.068      ; 2.023      ;
+; -0.922 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[5]         ; clk          ; clk         ; 1.000        ; 0.068      ; 2.022      ;
+; -0.866 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.905      ;
+; -0.865 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 1.000        ; 0.068      ; 1.965      ;
+; -0.864 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.903      ;
+; -0.855 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.894      ;
+; -0.852 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 1.000        ; 0.068      ; 1.952      ;
+; -0.850 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.889      ;
+; -0.828 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 1.000        ; 0.152      ; 2.012      ;
+; -0.827 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.866      ;
+; -0.826 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 1.000        ; 0.147      ; 2.005      ;
+; -0.814 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.853      ;
+; -0.813 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[1]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.852      ;
+; -0.811 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[6]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.850      ;
+; -0.802 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[4]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.841      ;
+; -0.796 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 1.000        ; 0.068      ; 1.896      ;
+; -0.774 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 1.000        ; 0.147      ; 1.953      ;
+; -0.773 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[7]         ; clk          ; clk         ; 1.000        ; 0.147      ; 1.952      ;
+; -0.764 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 1.000        ; 0.152      ; 1.948      ;
+; -0.756 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.795      ;
+; -0.754 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.793      ;
+; -0.745 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.784      ;
+; -0.743 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.782      ;
+; -0.741 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.780      ;
+; -0.736 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 1.000        ; 0.152      ; 1.920      ;
+; -0.732 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.771      ;
+; -0.732 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 1.000        ; 0.152      ; 1.916      ;
+; -0.723 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.762      ;
+; -0.718 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 1.000        ; 0.152      ; 1.902      ;
+; -0.716 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 1.000        ; 0.147      ; 1.895      ;
+; -0.711 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[2]         ; clk          ; clk         ; 1.000        ; 0.152      ; 1.895      ;
+; -0.705 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 1.000        ; 0.152      ; 1.889      ;
+; -0.703 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 1.000        ; 0.147      ; 1.882      ;
+; -0.703 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[3]         ; clk          ; clk         ; 1.000        ; 0.152      ; 1.887      ;
+; -0.700 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 1.000        ; 0.133      ; 1.865      ;
+; -0.700 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.739      ;
+; -0.699 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 1.000        ; 0.133      ; 1.864      ;
+; -0.687 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.726      ;
+; -0.654 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 1.000        ; 0.152      ; 1.838      ;
+; -0.647 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 1.000        ; 0.147      ; 1.826      ;
+; -0.641 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 1.000        ; 0.152      ; 1.825      ;
+; -0.613 ; FSM:inst3|yfsm.s4           ; ALU:inst5|neg               ; clk          ; clk         ; 1.000        ; 0.007      ; 1.652      ;
+; -0.609 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 1.000        ; 0.152      ; 1.793      ;
+; -0.605 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 1.000        ; 0.152      ; 1.789      ;
+; -0.590 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 1.000        ; 0.068      ; 1.690      ;
+; -0.573 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 1.000        ; 0.133      ; 1.738      ;
+; -0.568 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 1.000        ; 0.133      ; 1.733      ;
+; -0.524 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.563      ;
+; -0.503 ; FSM:inst3|yfsm.s2           ; ALU:inst5|neg               ; clk          ; clk         ; 1.000        ; 0.007      ; 1.542      ;
+; -0.501 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.540      ;
+; -0.490 ; FSM:inst3|yfsm.s0           ; ALU:inst5|neg               ; clk          ; clk         ; 1.000        ; 0.007      ; 1.529      ;
+; -0.489 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 1.000        ; 0.152      ; 1.673      ;
+; -0.481 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 1.000        ; 0.007      ; 1.520      ;
+; -0.441 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 1.000        ; 0.147      ; 1.620      ;
+; -0.415 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[2]         ; clk          ; clk         ; 1.000        ; 0.145      ; 1.592      ;
+; -0.415 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[3]         ; clk          ; clk         ; 1.000        ; 0.145      ; 1.592      ;
+; -0.410 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 1.000        ; 0.152      ; 1.594      ;
+; -0.383 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[0]         ; clk          ; clk         ; 1.000        ; 0.126      ; 1.541      ;
+; -0.381 ; FSM:inst3|yfsm.s6           ; ALU:inst5|neg               ; clk          ; clk         ; 1.000        ; 0.007      ; 1.420      ;
+; -0.377 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[0]         ; clk          ; clk         ; 1.000        ; 0.133      ; 1.542      ;
+; -0.373 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[5]         ; clk          ; clk         ; 1.000        ; 0.061      ; 1.466      ;
+; -0.355 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 1.000        ; 0.133      ; 1.520      ;
+; -0.331 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 1.000        ; 0.133      ; 1.496      ;
+; -0.313 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|neg               ; clk          ; clk         ; 1.000        ; 0.007      ; 1.352      ;
+; -0.313 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[1]         ; clk          ; clk         ; 1.000        ; 0.000      ; 1.345      ;
+; -0.313 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[4]         ; clk          ; clk         ; 1.000        ; 0.000      ; 1.345      ;
+; -0.313 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[6]         ; clk          ; clk         ; 1.000        ; 0.000      ; 1.345      ;
+; -0.298 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[7]         ; clk          ; clk         ; 1.000        ; 0.140      ; 1.470      ;
+; -0.274 ; FSM:inst3|yfsm.s3           ; ALU:inst5|neg               ; clk          ; clk         ; 1.000        ; 0.007      ; 1.313      ;
+; -0.242 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|neg               ; clk          ; clk         ; 1.000        ; 0.000      ; 1.274      ;
+; -0.172 ; FSM:inst3|yfsm.s5           ; ALU:inst5|neg               ; clk          ; clk         ; 1.000        ; 0.007      ; 1.211      ;
+; -0.002 ; FSM:inst3|yfsm.s7~_emulated ; FSM:inst3|yfsm.s0           ; clk          ; clk         ; 1.000        ; 0.000      ; 1.034      ;
+; 0.106  ; FSM:inst3|yfsm.s2           ; FSM:inst3|yfsm.s3           ; clk          ; clk         ; 1.000        ; 0.000      ; 0.926      ;
+; 0.215  ; FSM:inst3|yfsm.s1~_emulated ; FSM:inst3|yfsm.s2           ; clk          ; clk         ; 1.000        ; -0.007     ; 0.810      ;
+; 0.353  ; FSM:inst3|yfsm.s5           ; FSM:inst3|yfsm.s6           ; clk          ; clk         ; 1.000        ; 0.000      ; 0.679      ;
+; 0.358  ; FSM:inst3|yfsm.s4           ; FSM:inst3|yfsm.s5           ; clk          ; clk         ; 1.000        ; 0.000      ; 0.674      ;
+; 0.376  ; FSM:inst3|yfsm.s6           ; FSM:inst3|yfsm.s7~_emulated ; clk          ; clk         ; 1.000        ; 0.000      ; 0.656      ;
+; 0.424  ; FSM:inst3|yfsm.s0           ; FSM:inst3|yfsm.s1~_emulated ; clk          ; clk         ; 1.000        ; 0.007      ; 0.615      ;
+; 0.461  ; FSM:inst3|yfsm.s3           ; FSM:inst3|yfsm.s4           ; clk          ; clk         ; 1.000        ; 0.000      ; 0.571      ;
+; 0.665  ; ALU:inst5|neg               ; ALU:inst5|neg               ; clk          ; clk         ; 1.000        ; 0.000      ; 0.367      ;
++--------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Hold: 'clk'                                                                                                                  ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                   ; To Node                     ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+; 0.215 ; ALU:inst5|neg               ; ALU:inst5|neg               ; clk          ; clk         ; 0.000        ; 0.000      ; 0.367      ;
+; 0.419 ; FSM:inst3|yfsm.s3           ; FSM:inst3|yfsm.s4           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.571      ;
+; 0.456 ; FSM:inst3|yfsm.s0           ; FSM:inst3|yfsm.s1~_emulated ; clk          ; clk         ; 0.000        ; 0.007      ; 0.615      ;
+; 0.504 ; FSM:inst3|yfsm.s6           ; FSM:inst3|yfsm.s7~_emulated ; clk          ; clk         ; 0.000        ; 0.000      ; 0.656      ;
+; 0.522 ; FSM:inst3|yfsm.s4           ; FSM:inst3|yfsm.s5           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.674      ;
+; 0.527 ; FSM:inst3|yfsm.s5           ; FSM:inst3|yfsm.s6           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.679      ;
+; 0.665 ; FSM:inst3|yfsm.s1~_emulated ; FSM:inst3|yfsm.s2           ; clk          ; clk         ; 0.000        ; -0.007     ; 0.810      ;
+; 0.774 ; FSM:inst3|yfsm.s2           ; FSM:inst3|yfsm.s3           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.926      ;
+; 0.785 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 0.000        ; 0.133      ; 1.070      ;
+; 0.830 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 0.000        ; 0.133      ; 1.115      ;
+; 0.842 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 0.000        ; 0.147      ; 1.141      ;
+; 0.882 ; FSM:inst3|yfsm.s7~_emulated ; FSM:inst3|yfsm.s0           ; clk          ; clk         ; 0.000        ; 0.000      ; 1.034      ;
+; 0.888 ; FSM:inst3|yfsm.s3           ; ALU:inst5|neg               ; clk          ; clk         ; 0.000        ; 0.007      ; 1.047      ;
+; 0.890 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 0.000        ; 0.152      ; 1.194      ;
+; 0.892 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 0.000        ; 0.152      ; 1.196      ;
+; 0.906 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 0.000        ; 0.152      ; 1.210      ;
+; 0.912 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 0.000        ; 0.147      ; 1.211      ;
+; 0.915 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 0.000        ; 0.152      ; 1.219      ;
+; 0.921 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 0.000        ; 0.147      ; 1.220      ;
+; 0.959 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.118      ;
+; 0.959 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.118      ;
+; 0.959 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.118      ;
+; 0.980 ; FSM:inst3|yfsm.s5           ; ALU:inst5|neg               ; clk          ; clk         ; 0.000        ; 0.007      ; 1.139      ;
+; 0.982 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 0.000        ; 0.133      ; 1.267      ;
+; 0.989 ; FSM:inst3|yfsm.s6           ; ALU:inst5|neg               ; clk          ; clk         ; 0.000        ; 0.007      ; 1.148      ;
+; 0.994 ; FSM:inst3|yfsm.s3           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 0.000        ; 0.068      ; 1.214      ;
+; 1.019 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 0.000        ; 0.152      ; 1.323      ;
+; 1.025 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.184      ;
+; 1.025 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 0.000        ; 0.147      ; 1.324      ;
+; 1.034 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.193      ;
+; 1.049 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.208      ;
+; 1.055 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 0.000        ; 0.068      ; 1.275      ;
+; 1.055 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 0.000        ; 0.133      ; 1.340      ;
+; 1.058 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.217      ;
+; 1.064 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 0.000        ; 0.068      ; 1.284      ;
+; 1.068 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 0.000        ; 0.133      ; 1.353      ;
+; 1.070 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.229      ;
+; 1.079 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[0]         ; clk          ; clk         ; 0.000        ; 0.133      ; 1.364      ;
+; 1.079 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.238      ;
+; 1.083 ; FSM:inst3|yfsm.s6           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 0.000        ; 0.152      ; 1.387      ;
+; 1.089 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|neg               ; clk          ; clk         ; 0.000        ; 0.007      ; 1.248      ;
+; 1.093 ; FSM:inst3|yfsm.s4           ; ALU:inst5|neg               ; clk          ; clk         ; 0.000        ; 0.007      ; 1.252      ;
+; 1.094 ; FSM:inst3|yfsm.s2           ; ALU:inst5|neg               ; clk          ; clk         ; 0.000        ; 0.007      ; 1.253      ;
+; 1.113 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[3]         ; clk          ; clk         ; 0.000        ; 0.152      ; 1.417      ;
+; 1.119 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[2]         ; clk          ; clk         ; 0.000        ; 0.152      ; 1.423      ;
+; 1.122 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|neg               ; clk          ; clk         ; 0.000        ; 0.000      ; 1.274      ;
+; 1.125 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[7]         ; clk          ; clk         ; 0.000        ; 0.147      ; 1.424      ;
+; 1.138 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.297      ;
+; 1.142 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[0]         ; clk          ; clk         ; 0.000        ; 0.133      ; 1.427      ;
+; 1.150 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 0.000        ; 0.147      ; 1.449      ;
+; 1.160 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[1]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.319      ;
+; 1.160 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[4]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.319      ;
+; 1.160 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[6]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.319      ;
+; 1.162 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.321      ;
+; 1.165 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.324      ;
+; 1.165 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.324      ;
+; 1.165 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.324      ;
+; 1.168 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 0.000        ; 0.068      ; 1.388      ;
+; 1.178 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[7]         ; clk          ; clk         ; 0.000        ; 0.140      ; 1.470      ;
+; 1.183 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.342      ;
+; 1.192 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 0.000        ; 0.152      ; 1.496      ;
+; 1.193 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[1]         ; clk          ; clk         ; 0.000        ; 0.000      ; 1.345      ;
+; 1.193 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[4]         ; clk          ; clk         ; 0.000        ; 0.000      ; 1.345      ;
+; 1.193 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[6]         ; clk          ; clk         ; 0.000        ; 0.000      ; 1.345      ;
+; 1.195 ; FSM:inst3|yfsm.s5           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 0.000        ; 0.152      ; 1.499      ;
+; 1.205 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 0.000        ; 0.152      ; 1.509      ;
+; 1.216 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[0]         ; clk          ; clk         ; 0.000        ; 0.126      ; 1.494      ;
+; 1.220 ; FSM:inst3|yfsm.s7~_emulated ; ALU:inst5|Result[5]         ; clk          ; clk         ; 0.000        ; 0.068      ; 1.440      ;
+; 1.225 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 0.000        ; 0.068      ; 1.445      ;
+; 1.237 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[7]         ; clk          ; clk         ; 0.000        ; 0.147      ; 1.536      ;
+; 1.243 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[6]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.402      ;
+; 1.243 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[4]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.402      ;
+; 1.246 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[1]         ; clk          ; clk         ; 0.000        ; 0.007      ; 1.405      ;
+; 1.253 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[5]         ; clk          ; clk         ; 0.000        ; 0.061      ; 1.466      ;
+; 1.267 ; FSM:inst3|yfsm.s2           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 0.000        ; 0.152      ; 1.571      ;
+; 1.295 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[2]         ; clk          ; clk         ; 0.000        ; 0.145      ; 1.592      ;
+; 1.295 ; FSM:inst3|yfsm.s1~_emulated ; ALU:inst5|Result[3]         ; clk          ; clk         ; 0.000        ; 0.145      ; 1.592      ;
+; 1.296 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[2]         ; clk          ; clk         ; 0.000        ; 0.152      ; 1.600      ;
+; 1.299 ; FSM:inst3|yfsm.s0           ; ALU:inst5|Result[5]         ; clk          ; clk         ; 0.000        ; 0.068      ; 1.519      ;
+; 1.308 ; FSM:inst3|yfsm.s4           ; ALU:inst5|Result[3]         ; clk          ; clk         ; 0.000        ; 0.152      ; 1.612      ;
+; 1.370 ; FSM:inst3|yfsm.s0           ; ALU:inst5|neg               ; clk          ; clk         ; 0.000        ; 0.007      ; 1.529      ;
++-------+-----------------------------+-----------------------------+--------------+-------------+--------------+------------+------------+
+
+
++--------------------------------------------------------------------------------------------------------------+
+; Fast Model Minimum Pulse Width: 'clk'                                                                        ;
++--------+--------------+----------------+------------------+-------+------------+-----------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                      ;
++--------+--------------+----------------+------------------+-------+------------+-----------------------------+
+; -1.222 ; 1.000        ; 2.222          ; Port Rate        ; clk   ; Rise       ; clk                         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ALU:inst5|Result[0]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ALU:inst5|Result[0]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ALU:inst5|Result[1]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ALU:inst5|Result[1]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ALU:inst5|Result[2]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ALU:inst5|Result[2]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ALU:inst5|Result[3]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ALU:inst5|Result[3]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ALU:inst5|Result[4]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ALU:inst5|Result[4]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ALU:inst5|Result[5]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ALU:inst5|Result[5]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ALU:inst5|Result[6]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ALU:inst5|Result[6]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ALU:inst5|Result[7]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ALU:inst5|Result[7]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; ALU:inst5|neg               ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; ALU:inst5|neg               ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; FSM:inst3|yfsm.s0           ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; FSM:inst3|yfsm.s0           ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; FSM:inst3|yfsm.s1~_emulated ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; FSM:inst3|yfsm.s1~_emulated ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; FSM:inst3|yfsm.s2           ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; FSM:inst3|yfsm.s2           ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; FSM:inst3|yfsm.s3           ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; FSM:inst3|yfsm.s3           ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; FSM:inst3|yfsm.s4           ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; FSM:inst3|yfsm.s4           ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; FSM:inst3|yfsm.s5           ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; FSM:inst3|yfsm.s5           ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; FSM:inst3|yfsm.s6           ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; FSM:inst3|yfsm.s6           ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; FSM:inst3|yfsm.s7~_emulated ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; FSM:inst3|yfsm.s7~_emulated ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; clk|combout                 ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; clk|combout                 ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst3|yfsm.s0|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst3|yfsm.s0|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst3|yfsm.s1~_emulated|clk ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst3|yfsm.s1~_emulated|clk ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst3|yfsm.s2|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst3|yfsm.s2|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst3|yfsm.s3|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst3|yfsm.s3|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst3|yfsm.s4|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst3|yfsm.s4|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst3|yfsm.s5|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst3|yfsm.s5|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst3|yfsm.s6|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst3|yfsm.s6|clk           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst3|yfsm.s7~_emulated|clk ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst3|yfsm.s7~_emulated|clk ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst5|Result[0]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst5|Result[0]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst5|Result[1]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst5|Result[1]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst5|Result[2]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst5|Result[2]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst5|Result[3]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst5|Result[3]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst5|Result[4]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst5|Result[4]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst5|Result[5]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst5|Result[5]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst5|Result[6]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst5|Result[6]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst5|Result[7]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst5|Result[7]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clk   ; Rise       ; inst5|neg|clk               ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clk   ; Rise       ; inst5|neg|clk               ;
++--------+--------------+----------------+------------------+-------+------------+-----------------------------+
+
+
++----------------------------------------------------------------------------+
+; Setup Times                                                                ;
++----------------+------------+-------+-------+------------+-----------------+
+; Data Port      ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++----------------+------------+-------+-------+------------+-----------------+
+; A[*]           ; clk        ; 5.488 ; 5.488 ; Rise       ; clk             ;
+;  A[0]          ; clk        ; 3.230 ; 3.230 ; Rise       ; clk             ;
+;  A[1]          ; clk        ; 3.216 ; 3.216 ; Rise       ; clk             ;
+;  A[2]          ; clk        ; 2.751 ; 2.751 ; Rise       ; clk             ;
+;  A[3]          ; clk        ; 5.251 ; 5.251 ; Rise       ; clk             ;
+;  A[4]          ; clk        ; 5.488 ; 5.488 ; Rise       ; clk             ;
+;  A[5]          ; clk        ; 5.355 ; 5.355 ; Rise       ; clk             ;
+;  A[6]          ; clk        ; 5.331 ; 5.331 ; Rise       ; clk             ;
+;  A[7]          ; clk        ; 5.123 ; 5.123 ; Rise       ; clk             ;
+; B[*]           ; clk        ; 2.889 ; 2.889 ; Rise       ; clk             ;
+;  B[0]          ; clk        ; 2.275 ; 2.275 ; Rise       ; clk             ;
+;  B[1]          ; clk        ; 2.889 ; 2.889 ; Rise       ; clk             ;
+;  B[2]          ; clk        ; 2.668 ; 2.668 ; Rise       ; clk             ;
+;  B[3]          ; clk        ; 2.684 ; 2.684 ; Rise       ; clk             ;
+;  B[4]          ; clk        ; 2.722 ; 2.722 ; Rise       ; clk             ;
+;  B[5]          ; clk        ; 2.515 ; 2.515 ; Rise       ; clk             ;
+;  B[6]          ; clk        ; 2.614 ; 2.614 ; Rise       ; clk             ;
+;  B[7]          ; clk        ; 2.190 ; 2.190 ; Rise       ; clk             ;
+; Enable_Decoder ; clk        ; 0.105 ; 0.105 ; Rise       ; clk             ;
+; FSM_reset      ; clk        ; 2.453 ; 2.453 ; Rise       ; clk             ;
+; Reset_A        ; clk        ; 5.247 ; 5.247 ; Rise       ; clk             ;
+; Reset_B        ; clk        ; 5.095 ; 5.095 ; Rise       ; clk             ;
+; data_in        ; clk        ; 5.279 ; 5.279 ; Rise       ; clk             ;
++----------------+------------+-------+-------+------------+-----------------+
+
+
++------------------------------------------------------------------------------+
+; Hold Times                                                                   ;
++----------------+------------+--------+--------+------------+-----------------+
+; Data Port      ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++----------------+------------+--------+--------+------------+-----------------+
+; A[*]           ; clk        ; -0.876 ; -0.876 ; Rise       ; clk             ;
+;  A[0]          ; clk        ; -1.547 ; -1.547 ; Rise       ; clk             ;
+;  A[1]          ; clk        ; -1.442 ; -1.442 ; Rise       ; clk             ;
+;  A[2]          ; clk        ; -0.876 ; -0.876 ; Rise       ; clk             ;
+;  A[3]          ; clk        ; -3.248 ; -3.248 ; Rise       ; clk             ;
+;  A[4]          ; clk        ; -3.640 ; -3.640 ; Rise       ; clk             ;
+;  A[5]          ; clk        ; -3.461 ; -3.461 ; Rise       ; clk             ;
+;  A[6]          ; clk        ; -3.633 ; -3.633 ; Rise       ; clk             ;
+;  A[7]          ; clk        ; -3.165 ; -3.165 ; Rise       ; clk             ;
+; B[*]           ; clk        ; -0.432 ; -0.432 ; Rise       ; clk             ;
+;  B[0]          ; clk        ; -0.751 ; -0.751 ; Rise       ; clk             ;
+;  B[1]          ; clk        ; -1.094 ; -1.094 ; Rise       ; clk             ;
+;  B[2]          ; clk        ; -0.740 ; -0.740 ; Rise       ; clk             ;
+;  B[3]          ; clk        ; -0.491 ; -0.491 ; Rise       ; clk             ;
+;  B[4]          ; clk        ; -0.952 ; -0.952 ; Rise       ; clk             ;
+;  B[5]          ; clk        ; -0.655 ; -0.655 ; Rise       ; clk             ;
+;  B[6]          ; clk        ; -0.933 ; -0.933 ; Rise       ; clk             ;
+;  B[7]          ; clk        ; -0.432 ; -0.432 ; Rise       ; clk             ;
+; Enable_Decoder ; clk        ; 0.187  ; 0.187  ; Rise       ; clk             ;
+; FSM_reset      ; clk        ; -0.440 ; -0.440 ; Rise       ; clk             ;
+; Reset_A        ; clk        ; -2.723 ; -2.723 ; Rise       ; clk             ;
+; Reset_B        ; clk        ; -2.666 ; -2.666 ; Rise       ; clk             ;
+; data_in        ; clk        ; -2.886 ; -2.886 ; Rise       ; clk             ;
++----------------+------------+--------+--------+------------+-----------------+
+
+
++------------------------------------------------------------------------------+
+; Clock to Output Times                                                        ;
++------------------+------------+-------+-------+------------+-----------------+
+; Data Port        ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++------------------+------------+-------+-------+------------+-----------------+
+; R_first_four[*]  ; clk        ; 5.746 ; 5.746 ; Rise       ; clk             ;
+;  R_first_four[1] ; clk        ; 5.746 ; 5.746 ; Rise       ; clk             ;
+;  R_first_four[2] ; clk        ; 5.707 ; 5.707 ; Rise       ; clk             ;
+;  R_first_four[3] ; clk        ; 5.734 ; 5.734 ; Rise       ; clk             ;
+;  R_first_four[4] ; clk        ; 5.627 ; 5.627 ; Rise       ; clk             ;
+;  R_first_four[5] ; clk        ; 5.641 ; 5.641 ; Rise       ; clk             ;
+;  R_first_four[6] ; clk        ; 5.627 ; 5.627 ; Rise       ; clk             ;
+;  R_first_four[7] ; clk        ; 5.637 ; 5.637 ; Rise       ; clk             ;
+; R_last_four[*]   ; clk        ; 4.667 ; 4.667 ; Rise       ; clk             ;
+;  R_last_four[1]  ; clk        ; 4.667 ; 4.667 ; Rise       ; clk             ;
+;  R_last_four[2]  ; clk        ; 4.274 ; 4.274 ; Rise       ; clk             ;
+;  R_last_four[3]  ; clk        ; 4.622 ; 4.622 ; Rise       ; clk             ;
+;  R_last_four[4]  ; clk        ; 4.607 ; 4.607 ; Rise       ; clk             ;
+;  R_last_four[5]  ; clk        ; 4.446 ; 4.446 ; Rise       ; clk             ;
+;  R_last_four[6]  ; clk        ; 4.474 ; 4.474 ; Rise       ; clk             ;
+;  R_last_four[7]  ; clk        ; 4.449 ; 4.449 ; Rise       ; clk             ;
+; Sign[*]          ; clk        ; 3.823 ; 3.823 ; Rise       ; clk             ;
+;  Sign[7]         ; clk        ; 3.823 ; 3.823 ; Rise       ; clk             ;
++------------------+------------+-------+-------+------------+-----------------+
+
+
++------------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                                ;
++------------------+------------+-------+-------+------------+-----------------+
+; Data Port        ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++------------------+------------+-------+-------+------------+-----------------+
+; R_first_four[*]  ; clk        ; 4.973 ; 4.973 ; Rise       ; clk             ;
+;  R_first_four[1] ; clk        ; 5.092 ; 5.092 ; Rise       ; clk             ;
+;  R_first_four[2] ; clk        ; 5.059 ; 5.059 ; Rise       ; clk             ;
+;  R_first_four[3] ; clk        ; 5.084 ; 5.084 ; Rise       ; clk             ;
+;  R_first_four[4] ; clk        ; 4.973 ; 4.973 ; Rise       ; clk             ;
+;  R_first_four[5] ; clk        ; 4.988 ; 4.988 ; Rise       ; clk             ;
+;  R_first_four[6] ; clk        ; 4.975 ; 4.975 ; Rise       ; clk             ;
+;  R_first_four[7] ; clk        ; 4.982 ; 4.982 ; Rise       ; clk             ;
+; R_last_four[*]   ; clk        ; 3.861 ; 3.861 ; Rise       ; clk             ;
+;  R_last_four[1]  ; clk        ; 4.261 ; 4.261 ; Rise       ; clk             ;
+;  R_last_four[2]  ; clk        ; 3.861 ; 3.861 ; Rise       ; clk             ;
+;  R_last_four[3]  ; clk        ; 4.208 ; 4.208 ; Rise       ; clk             ;
+;  R_last_four[4]  ; clk        ; 4.203 ; 4.203 ; Rise       ; clk             ;
+;  R_last_four[5]  ; clk        ; 4.038 ; 4.038 ; Rise       ; clk             ;
+;  R_last_four[6]  ; clk        ; 4.071 ; 4.071 ; Rise       ; clk             ;
+;  R_last_four[7]  ; clk        ; 4.035 ; 4.035 ; Rise       ; clk             ;
+; Sign[*]          ; clk        ; 3.823 ; 3.823 ; Rise       ; clk             ;
+;  Sign[7]         ; clk        ; 3.823 ; 3.823 ; Rise       ; clk             ;
++------------------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                           ;
++------------------+---------+-------+----------+---------+---------------------+
+; Clock            ; Setup   ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+---------+-------+----------+---------+---------------------+
+; Worst-case Slack ; -3.319  ; 0.215 ; N/A      ; N/A     ; -1.222              ;
+;  clk             ; -3.319  ; 0.215 ; N/A      ; N/A     ; -1.222              ;
+; Design-wide TNS  ; -31.465 ; 0.0   ; 0.0      ; 0.0     ; -18.222             ;
+;  clk             ; -31.465 ; 0.000 ; N/A      ; N/A     ; -18.222             ;
++------------------+---------+-------+----------+---------+---------------------+
+
+
++------------------------------------------------------------------------------+
+; Setup Times                                                                  ;
++----------------+------------+--------+--------+------------+-----------------+
+; Data Port      ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++----------------+------------+--------+--------+------------+-----------------+
+; A[*]           ; clk        ; 10.869 ; 10.869 ; Rise       ; clk             ;
+;  A[0]          ; clk        ; 7.281  ; 7.281  ; Rise       ; clk             ;
+;  A[1]          ; clk        ; 7.296  ; 7.296  ; Rise       ; clk             ;
+;  A[2]          ; clk        ; 6.333  ; 6.333  ; Rise       ; clk             ;
+;  A[3]          ; clk        ; 10.377 ; 10.377 ; Rise       ; clk             ;
+;  A[4]          ; clk        ; 10.869 ; 10.869 ; Rise       ; clk             ;
+;  A[5]          ; clk        ; 10.654 ; 10.654 ; Rise       ; clk             ;
+;  A[6]          ; clk        ; 10.517 ; 10.517 ; Rise       ; clk             ;
+;  A[7]          ; clk        ; 9.994  ; 9.994  ; Rise       ; clk             ;
+; B[*]           ; clk        ; 6.622  ; 6.622  ; Rise       ; clk             ;
+;  B[0]          ; clk        ; 5.529  ; 5.529  ; Rise       ; clk             ;
+;  B[1]          ; clk        ; 6.622  ; 6.622  ; Rise       ; clk             ;
+;  B[2]          ; clk        ; 6.153  ; 6.153  ; Rise       ; clk             ;
+;  B[3]          ; clk        ; 6.192  ; 6.192  ; Rise       ; clk             ;
+;  B[4]          ; clk        ; 6.318  ; 6.318  ; Rise       ; clk             ;
+;  B[5]          ; clk        ; 5.934  ; 5.934  ; Rise       ; clk             ;
+;  B[6]          ; clk        ; 6.090  ; 6.090  ; Rise       ; clk             ;
+;  B[7]          ; clk        ; 5.151  ; 5.151  ; Rise       ; clk             ;
+; Enable_Decoder ; clk        ; 0.493  ; 0.493  ; Rise       ; clk             ;
+; FSM_reset      ; clk        ; 5.754  ; 5.754  ; Rise       ; clk             ;
+; Reset_A        ; clk        ; 10.510 ; 10.510 ; Rise       ; clk             ;
+; Reset_B        ; clk        ; 10.122 ; 10.122 ; Rise       ; clk             ;
+; data_in        ; clk        ; 10.643 ; 10.643 ; Rise       ; clk             ;
++----------------+------------+--------+--------+------------+-----------------+
+
+
++------------------------------------------------------------------------------+
+; Hold Times                                                                   ;
++----------------+------------+--------+--------+------------+-----------------+
+; Data Port      ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++----------------+------------+--------+--------+------------+-----------------+
+; A[*]           ; clk        ; -0.876 ; -0.876 ; Rise       ; clk             ;
+;  A[0]          ; clk        ; -1.547 ; -1.547 ; Rise       ; clk             ;
+;  A[1]          ; clk        ; -1.442 ; -1.442 ; Rise       ; clk             ;
+;  A[2]          ; clk        ; -0.876 ; -0.876 ; Rise       ; clk             ;
+;  A[3]          ; clk        ; -3.248 ; -3.248 ; Rise       ; clk             ;
+;  A[4]          ; clk        ; -3.640 ; -3.640 ; Rise       ; clk             ;
+;  A[5]          ; clk        ; -3.461 ; -3.461 ; Rise       ; clk             ;
+;  A[6]          ; clk        ; -3.633 ; -3.633 ; Rise       ; clk             ;
+;  A[7]          ; clk        ; -3.165 ; -3.165 ; Rise       ; clk             ;
+; B[*]           ; clk        ; -0.432 ; -0.432 ; Rise       ; clk             ;
+;  B[0]          ; clk        ; -0.751 ; -0.751 ; Rise       ; clk             ;
+;  B[1]          ; clk        ; -1.094 ; -1.094 ; Rise       ; clk             ;
+;  B[2]          ; clk        ; -0.740 ; -0.740 ; Rise       ; clk             ;
+;  B[3]          ; clk        ; -0.491 ; -0.491 ; Rise       ; clk             ;
+;  B[4]          ; clk        ; -0.952 ; -0.952 ; Rise       ; clk             ;
+;  B[5]          ; clk        ; -0.655 ; -0.655 ; Rise       ; clk             ;
+;  B[6]          ; clk        ; -0.933 ; -0.933 ; Rise       ; clk             ;
+;  B[7]          ; clk        ; -0.432 ; -0.432 ; Rise       ; clk             ;
+; Enable_Decoder ; clk        ; 0.187  ; 0.187  ; Rise       ; clk             ;
+; FSM_reset      ; clk        ; -0.440 ; -0.440 ; Rise       ; clk             ;
+; Reset_A        ; clk        ; -2.723 ; -2.723 ; Rise       ; clk             ;
+; Reset_B        ; clk        ; -2.666 ; -2.666 ; Rise       ; clk             ;
+; data_in        ; clk        ; -2.886 ; -2.886 ; Rise       ; clk             ;
++----------------+------------+--------+--------+------------+-----------------+
+
+
++--------------------------------------------------------------------------------+
+; Clock to Output Times                                                          ;
++------------------+------------+--------+--------+------------+-----------------+
+; Data Port        ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++------------------+------------+--------+--------+------------+-----------------+
+; R_first_four[*]  ; clk        ; 11.279 ; 11.279 ; Rise       ; clk             ;
+;  R_first_four[1] ; clk        ; 11.279 ; 11.279 ; Rise       ; clk             ;
+;  R_first_four[2] ; clk        ; 11.238 ; 11.238 ; Rise       ; clk             ;
+;  R_first_four[3] ; clk        ; 11.269 ; 11.269 ; Rise       ; clk             ;
+;  R_first_four[4] ; clk        ; 11.027 ; 11.027 ; Rise       ; clk             ;
+;  R_first_four[5] ; clk        ; 11.048 ; 11.048 ; Rise       ; clk             ;
+;  R_first_four[6] ; clk        ; 11.033 ; 11.033 ; Rise       ; clk             ;
+;  R_first_four[7] ; clk        ; 11.040 ; 11.040 ; Rise       ; clk             ;
+; R_last_four[*]   ; clk        ; 9.155  ; 9.155  ; Rise       ; clk             ;
+;  R_last_four[1]  ; clk        ; 9.155  ; 9.155  ; Rise       ; clk             ;
+;  R_last_four[2]  ; clk        ; 8.290  ; 8.290  ; Rise       ; clk             ;
+;  R_last_four[3]  ; clk        ; 9.044  ; 9.044  ; Rise       ; clk             ;
+;  R_last_four[4]  ; clk        ; 9.012  ; 9.012  ; Rise       ; clk             ;
+;  R_last_four[5]  ; clk        ; 8.656  ; 8.656  ; Rise       ; clk             ;
+;  R_last_four[6]  ; clk        ; 8.750  ; 8.750  ; Rise       ; clk             ;
+;  R_last_four[7]  ; clk        ; 8.697  ; 8.697  ; Rise       ; clk             ;
+; Sign[*]          ; clk        ; 7.280  ; 7.280  ; Rise       ; clk             ;
+;  Sign[7]         ; clk        ; 7.280  ; 7.280  ; Rise       ; clk             ;
++------------------+------------+--------+--------+------------+-----------------+
+
+
++------------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                                ;
++------------------+------------+-------+-------+------------+-----------------+
+; Data Port        ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++------------------+------------+-------+-------+------------+-----------------+
+; R_first_four[*]  ; clk        ; 4.973 ; 4.973 ; Rise       ; clk             ;
+;  R_first_four[1] ; clk        ; 5.092 ; 5.092 ; Rise       ; clk             ;
+;  R_first_four[2] ; clk        ; 5.059 ; 5.059 ; Rise       ; clk             ;
+;  R_first_four[3] ; clk        ; 5.084 ; 5.084 ; Rise       ; clk             ;
+;  R_first_four[4] ; clk        ; 4.973 ; 4.973 ; Rise       ; clk             ;
+;  R_first_four[5] ; clk        ; 4.988 ; 4.988 ; Rise       ; clk             ;
+;  R_first_four[6] ; clk        ; 4.975 ; 4.975 ; Rise       ; clk             ;
+;  R_first_four[7] ; clk        ; 4.982 ; 4.982 ; Rise       ; clk             ;
+; R_last_four[*]   ; clk        ; 3.861 ; 3.861 ; Rise       ; clk             ;
+;  R_last_four[1]  ; clk        ; 4.261 ; 4.261 ; Rise       ; clk             ;
+;  R_last_four[2]  ; clk        ; 3.861 ; 3.861 ; Rise       ; clk             ;
+;  R_last_four[3]  ; clk        ; 4.208 ; 4.208 ; Rise       ; clk             ;
+;  R_last_four[4]  ; clk        ; 4.203 ; 4.203 ; Rise       ; clk             ;
+;  R_last_four[5]  ; clk        ; 4.038 ; 4.038 ; Rise       ; clk             ;
+;  R_last_four[6]  ; clk        ; 4.071 ; 4.071 ; Rise       ; clk             ;
+;  R_last_four[7]  ; clk        ; 4.035 ; 4.035 ; Rise       ; clk             ;
+; Sign[*]          ; clk        ; 3.823 ; 3.823 ; Rise       ; clk             ;
+;  Sign[7]         ; clk        ; 3.823 ; 3.823 ; Rise       ; clk             ;
++------------------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 722      ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 722      ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 21    ; 21   ;
+; Unconstrained Input Port Paths  ; 198   ; 198  ;
+; Unconstrained Output Ports      ; 15    ; 15   ;
+; Unconstrained Output Port Paths ; 57    ; 57   ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit TimeQuest Timing Analyzer
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Thu Dec 12 22:57:31 2024
+Info: Command: quartus_sta CPU -c CPU
+Info: qsta_default_script.tcl version: #1
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Warning (335093): TimeQuest Timing Analyzer is analyzing 2 combinational loops as latches.
+Critical Warning (332012): Synopsys Design Constraints File file not found: 'CPU.sdc'. A Synopsys Design Constraints File is required by the TimeQuest Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Info (332142): No user constrained base clocks found in the design. Calling "derive_clocks -period 1.0"
+Info (332105): Deriving Clocks
+    Info (332105): create_clock -period 1.000 -name clk clk
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -3.319
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -3.319       -31.465 clk 
+Info (332146): Worst-case hold slack is 0.391
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.391         0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -1.222
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.222       -18.222 clk 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info: Analyzing Fast Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -0.975
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -0.975        -7.293 clk 
+Info (332146): Worst-case hold slack is 0.215
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.215         0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -1.222
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.222       -18.222 clk 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus II 64-Bit TimeQuest Timing Analyzer was successful. 0 errors, 5 warnings
+    Info: Peak virtual memory: 4555 megabytes
+    Info: Processing ended: Thu Dec 12 22:57:33 2024
+    Info: Elapsed time: 00:00:02
+    Info: Total CPU time (on all processors): 00:00:02
+
+
