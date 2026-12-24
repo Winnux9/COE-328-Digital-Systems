@@ -1,0 +1,85 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\Users\Winnu\OneDrive\Documents\COE328 Lab Projects\Lab 4\lab4\decodModified\simulation\qsim
+vdecodModified
+Z1 !s100 RMX;XQP=f<<?zYaPY0]L:0
+Z2 IkYIZSDN[=^7MVF?mkSmG@0
+Z3 Vn`n3QiMdC9Q4LZCd_jU@42
+Z4 dC:\Users\Winnu\OneDrive\Documents\COE328 Lab Projects\Lab 4\lab4\decodModified\simulation\qsim
+Z5 w1730817412
+Z6 8decodModified.vo
+Z7 FdecodModified.vo
+L0 31
+Z8 OV;L;10.1d;51
+r1
+31
+Z9 !s90 -work|work|decodModified.vo|
+Z10 o-work work -O0
+Z11 ndecod@modified
+!i10b 1
+!s85 0
+Z12 !s108 1730817413.589000
+Z13 !s107 decodModified.vo|
+!s101 -O0
+vdecodModified_vlg_check_tst
+!i10b 1
+Z14 !s100 zN6<n_gO_Xiz>95`mdijO3
+Z15 I=l4A45jlNDNz<[3b;kPIK2
+Z16 VWiC6?>;z[`Fh1?=>B7XA02
+R4
+Z17 w1730817411
+Z18 8decodModified.vt
+Z19 FdecodModified.vt
+L0 61
+R8
+r1
+!s85 0
+31
+Z20 !s108 1730817413.743000
+Z21 !s107 decodModified.vt|
+Z22 !s90 -work|work|decodModified.vt|
+!s101 -O0
+R10
+Z23 ndecod@modified_vlg_check_tst
+vdecodModified_vlg_sample_tst
+!i10b 1
+Z24 !s100 18CfAbeNDjh:WN013[gGj1
+Z25 IjmXKE?Jo>gk;mJhhkUa<Y3
+Z26 VcmL;5:9eELOU>Yicao7?[3
+R4
+R17
+R18
+R19
+L0 29
+R8
+r1
+!s85 0
+31
+R20
+R21
+R22
+!s101 -O0
+R10
+Z27 ndecod@modified_vlg_sample_tst
+vdecodModified_vlg_vec_tst
+!i10b 1
+Z28 !s100 1MZDU2fQ:JeYWmXUA3DSz2
+Z29 I`1mVYnAUIJ9f@b<n02bPA2
+Z30 V7P[>H6fSm>m8G[L?d5Umj3
+R4
+R17
+R18
+R19
+Z31 L0 289
+R8
+r1
+!s85 0
+31
+R20
+R21
+R22
+!s101 -O0
+R10
+Z32 ndecod@modified_vlg_vec_tst
